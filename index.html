@@ -1,247 +1,2335 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kognis</title>
-  <link rel="stylesheet" href="auth-gate.css">
-  <style>
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0b101b; color: #e2e8f0; }
-    header { display: flex; justify-content: space-between; align-items: center; padding: 14px 20px; border-bottom: 1px solid rgba(255,255,255,0.1); }
-    main { max-width: 900px; margin: 24px auto; padding: 0 16px; display: grid; gap: 20px; }
-    .card { padding: 14px 16px; border-radius: 12px; background: #131b2e; border: 1px solid rgba(255,255,255,0.08); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.9rem; color: #93c5fd; }
-    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    button, select, input { padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16); background: #1b2640; color: #f8fafc; cursor: pointer; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>Academic Command Center — CBSE 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{--r:16px;--f:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;--fd:'Sora',var(--f);--fm:'JetBrains Mono',ui-monospace,monospace}
+[data-theme="light"]{--bg:#eef2f9;--surface:#fff;--soft:#eff3fa;--border:#dfe6f1;--text:#111a2b;--muted:#6b7a90;--shadow:0 1px 2px rgba(16,36,70,.05),0 10px 30px rgba(16,36,70,.07)}
+[data-theme="dark"]{--bg:#0b0f17;--surface:#141b26;--soft:#1b2430;--border:#25303f;--text:#e8eef7;--muted:#8d9bb0;--shadow:0 1px 2px rgba(0,0,0,.4),0 14px 40px rgba(0,0,0,.35)}
+[data-p="indigo"]{--a:#4f6ef7;--a2:#8b5cf6}
+[data-p="amber"]{--a:#d08324;--a2:#e0a63a}
+[data-p="mint"]{--a:#14a06e;--a2:#4fc08d}
+[data-p="rose"]{--a:#e0556e;--a2:#f08aa0}
+[data-theme="light"][data-p="amber"]{--bg:#f6efe1;--surface:#fffdf8;--soft:#f3ebd9;--border:#e8dcc0}
+[data-theme="light"][data-p="mint"]{--bg:#e9f3ed;--surface:#f8fcfa;--soft:#e0efe7;--border:#cbe3d6}
+[data-theme="light"][data-p="rose"]{--bg:#f7edf0;--surface:#fffafb;--soft:#f6e6ea;--border:#ecd2d9}
+[data-theme="dark"][data-p="amber"]{--bg:#120e07;--surface:#1c160d;--soft:#241d12;--border:#352b1c}
+[data-theme="dark"][data-p="mint"]{--bg:#06110d;--surface:#0e1b16;--soft:#14241d;--border:#1e3329}
+[data-theme="dark"][data-p="rose"]{--bg:#130a0d;--surface:#1e1216;--soft:#26171c;--border:#382129}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--f);background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s;overflow-x:hidden}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:14px;color:var(--text)}
+svg{width:1em;height:1em;display:block}
+.hidden{display:none!important}
+h1,h2,h3{font-family:var(--fd);letter-spacing:-.02em}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.hrow{max-width:1280px;margin:0 auto;padding:9px 16px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--fd);font-weight:800;font-size:14.5px}
+.logo{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--a),var(--a2));display:grid;place-items:center;color:#fff;font-size:17px;box-shadow:0 4px 14px color-mix(in srgb,var(--a) 45%,transparent)}
+.brand small{display:block;font-weight:500;font-size:10.5px;color:var(--muted);letter-spacing:0;font-family:var(--f)}
+.sp{flex:1}
+.chip{display:flex;align-items:center;gap:7px;padding:5px 11px 5px 5px;border-radius:999px;background:var(--soft);border:1px solid var(--border);font-size:12.5px;font-weight:700;white-space:nowrap}
+.chip .rg{position:relative;width:28px;height:28px;flex-shrink:0}
+.chip .rg svg{width:28px;height:28px;transform:rotate(-90deg)}
+.chip .rg b{position:absolute;inset:0;display:grid;place-items:center;font-size:10.5px;font-family:var(--fd)}
+.chip.fire{color:#e8702a;padding:6px 12px}
+.chip.fire svg{font-size:15px}
+.ib{width:34px;height:34px;border-radius:10px;border:1px solid var(--border);background:var(--soft);display:grid;place-items:center;font-size:16px;flex-shrink:0;transition:.18s}
+.ib:hover{border-color:var(--a);color:var(--a);transform:translateY(-1px)}
+
+/* ===== v7: LEFT RAIL REMOVED ================================================
+   No --rail track exists any more, so nothing can reserve width or offset for a
+   sidebar. Shared .nb button styling is kept (the bottom bar reuses it) but is
+   now scoped to navigation surfaces only. */
+.nb{display:flex;align-items:center;gap:11px;min-height:44px;padding:10px 12px;border-radius:12px;
+ background:transparent;border:1px solid transparent;font-size:13.5px;font-weight:600;white-space:nowrap;
+ position:relative;transition:.18s;width:100%;text-align:left}
+.nb svg{font-size:17px;opacity:.72;flex:0 0 auto}
+.nb .nbl{overflow:hidden;text-overflow:ellipsis}
+.nb:hover{background:var(--soft);border-color:var(--border);transform:translateY(-1px)}
+.nb.on{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;border-color:transparent;
+ box-shadow:0 6px 18px color-mix(in srgb,var(--a) 35%,transparent)}
+.nb.on svg{opacity:1}
+.nb:focus-visible,.ib.ctx:focus-visible,.avt:focus-visible,
+.hdrnav .nb:focus-visible{
+ outline:2px solid color-mix(in srgb,var(--a) 35%,transparent);outline-offset:2px}
+/* avatar rendering */
+.av{display:block;width:100%;height:100%;border-radius:50%;overflow:hidden}
+.av svg{width:100%;height:100%;display:block}
+/* main content: full width, no sidebar offset on any breakpoint */
+.wrap{padding:18px 16px 70px}
+header,footer{transition:margin-left .18s ease}
+@media(min-width:768px){
+ body .wrap>section.view,body .wrap>.card,body .wrap>.two,body .wrap>.hero,body .wrap>.qt-strip{
+   max-width:1280px;margin-left:auto;margin-right:auto;width:100%}
+}
+/* ===== v7: top-corner auth slot + desktop header nav ======================= */
+.hdrnav{display:flex;align-items:center;gap:2px;min-width:0}
+.hdrnav .nb{min-height:36px;padding:7px 10px;font-size:12.5px;width:auto;flex:0 1 auto;min-width:0}
+.hdrnav .nb .nbl{overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.hdrnav .nb svg{font-size:15px}
+.hdrnav .nb:hover{transform:none}
+.hdrnav::-webkit-scrollbar{display:none}
+/* contextual header action */
+.ib.ctx{width:auto;min-width:34px;padding:0 11px;gap:7px;display:inline-flex;align-items:center;justify-content:center;height:34px}
+.ib.ctx .ctxi{display:grid;place-items:center;font-size:15px}
+.ib.ctx .ctxi svg{font-size:15px}
+.ib.ctx .ctxl{font-size:12.5px;font-weight:700;white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+.ib.ctx.on{background:linear-gradient(135deg,var(--a),var(--a2));color:#fff;border-color:transparent}
+/* ---- PYQ v2 layout ---- */
+.pqhead{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.pqpills{display:flex;gap:7px;flex-wrap:wrap}
+.pqpill{font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--border);background:var(--soft);color:var(--muted);letter-spacing:.02em;transition:.16s}
+.pqpill:hover{color:var(--text)}
+.pqpill.on{background:color-mix(in srgb,var(--a) 14%,transparent);border-color:color-mix(in srgb,var(--a) 45%,transparent);color:var(--a)}
+.pqrow2{grid-template-columns:1fr auto}
+.pqsplit{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:start;margin-bottom:14px}
+@media(max-width:860px){.pqsplit{grid-template-columns:1fr}}
+.pqside{border:1px solid var(--border);border-radius:14px;background:var(--soft);max-height:540px;overflow:auto;padding:8px;display:flex;flex-direction:column;gap:6px;position:sticky;top:70px}
+.pqsidehead{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding:6px 8px 2px}
+.pqitem{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:8px 9px;border-radius:10px;border:1px solid transparent;font-size:12.5px;font-weight:600;color:var(--muted);transition:.15s}
+.pqitem:hover{border-color:var(--border)}
+.pqitem.on{background:var(--surface);border-color:var(--border);color:var(--text);box-shadow:var(--shadow)}
+.pqitem .pn{font-family:var(--fd);font-weight:800;font-size:11.5px;width:22px;height:22px;border-radius:7px;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;flex-shrink:0}
+.pqitem.done .pn{background:#16a34a;border-color:#16a34a;color:#fff}
+.pqitem .pt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pqitem .py{font-size:10.5px;font-weight:700;color:var(--muted);flex-shrink:0}
+.pqic{font-size:11px;flex-shrink:0}
+.pqic.sv{color:#d08324}.pqic.mk{color:var(--a2,var(--a))}
+.pqact{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.pqbtn{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:11px;padding:9px 13px;font-weight:700;font-size:12.5px;transition:.16s}
+.pqbtn:hover{border-color:var(--muted)}
+.pqbtn.on{background:color-mix(in srgb,var(--a) 12%,transparent);border-color:color-mix(in srgb,var(--a) 45%,transparent);color:var(--a)}
+.pqbtn.sv.on{background:color-mix(in srgb,#d08324 14%,transparent);border-color:color-mix(in srgb,#d08324 50%,transparent);color:#d08324}
+.pqbtn.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+
+/* ---- flashcards: pro layout ---- */
+.fcwrap{min-width:0}
+.fcstar{background:var(--soft);border:1px solid var(--border);color:var(--muted);border-radius:11px;padding:10px 16px;font-weight:700;font-size:13px;transition:.16s}
+.fcstar:hover{color:var(--text)}
+.fcstar.on{background:color-mix(in srgb,#f59e0b 18%,transparent);border-color:color-mix(in srgb,#f59e0b 55%,transparent);color:#b45309}
+.fcitem{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:8px 9px;border-radius:10px;border:1px solid transparent;font-size:12.5px;font-weight:600;color:var(--muted);transition:.15s}
+.fcitem:hover{border-color:var(--border)}
+.fcitem.on{background:var(--surface);border-color:var(--border);color:var(--text);box-shadow:var(--shadow)}
+.fcitem .fn{font-family:var(--fd);font-weight:800;font-size:11.5px;width:22px;height:22px;border-radius:7px;background:var(--surface);border:1px solid var(--border);display:grid;place-items:center;flex-shrink:0}
+.fcitem.on .fn{background:var(--a);color:#fff;border-color:var(--a)}
+.fcitem .ft{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fcitem .fic{font-size:11px;flex-shrink:0}
+.fcitem .fic.sv{color:#f59e0b}
+.fcitem .fic.kn{color:#16a34a}
+@media(max-width:820px){.fcstage{min-height:250px}.fcard{min-height:250px}}
+
+/* ---- spaced-repetition grading ---- */
+.srsgrade{margin-top:11px;border:1px solid var(--border);border-radius:13px;padding:12px 13px;background:var(--soft)}
+.srsq{font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.03em;margin-bottom:9px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.srsq #fcSrsInfo{font-weight:600;color:var(--a);font-size:11px}
+.srsrow{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.srsbtn{padding:12px 8px;border-radius:11px;font-weight:700;font-size:13px;border:1px solid var(--border);background:var(--surface);color:var(--text);transition:.16s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.srsbtn:hover{transform:translateY(-1px)}
+.srsbtn:active{transform:scale(.97)}
+.srsbtn.again{border-color:color-mix(in srgb,#dc2626 40%,transparent);color:#dc2626}
+.srsbtn.again:hover{background:color-mix(in srgb,#dc2626 10%,transparent)}
+.srsbtn.good{border-color:color-mix(in srgb,#16a34a 40%,transparent);color:#16a34a}
+.srsbtn.good:hover{background:color-mix(in srgb,#16a34a 10%,transparent)}
+.srsbtn.easy{border-color:color-mix(in srgb,var(--a) 45%,transparent);color:var(--a)}
+.srsbtn.easy:hover{background:color-mix(in srgb,var(--a) 10%,transparent)}
+.srsbtn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+@media(max-width:400px){.srsrow{grid-template-columns:1fr 1fr}.srsbtn.easy{grid-column:1/-1}}
+
+/* v5 fix: keep the flip faces inside the card so they never cover the controls */
+.ff{overflow:auto;overscroll-behavior:contain}
+.fcard{min-height:250px}
+@media(max-width:400px){.fcard{min-height:236px}}
+@media(max-height:520px) and (orientation:landscape){.fcard{min-height:210px}}
+
+/* ================= v6 · Today's Plan (spaced-repetition coach) ================= */
+.plan{display:flex;flex-direction:column;gap:9px}
+.planrow{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:12px;border:1px solid var(--border);background:var(--soft);text-align:left;width:100%;transition:.16s}
+.planrow:hover{border-color:var(--a);transform:translateY(-1px)}
+.planrow .pi{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:16px;color:#fff;background:linear-gradient(135deg,var(--a),var(--a2));flex-shrink:0}
+.planrow .pm{flex:1;min-width:0}
+.planrow .pm b{font-size:13.5px;display:block;line-height:1.3}
+.planrow .pm span{font-size:11.5px;color:var(--muted);display:block;margin-top:1px}
+.planrow .pv2{font-family:var(--fd);font-weight:800;font-size:13px;color:var(--a);white-space:nowrap;flex-shrink:0}
+.planrow .pgo{font-size:11px;color:var(--muted);flex-shrink:0}
+.planhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.planhead .dchip{font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--border);color:var(--muted)}
+.planhead .dchip.hot{background:color-mix(in srgb,var(--a) 14%,transparent);border-color:transparent;color:var(--a)}
+.duesum{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.duesum b{color:var(--text);font-family:var(--fd)}
+.progline{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--muted);margin-top:10px}
+.progline .mb{max-width:180px}
+.srsb{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--border);color:var(--muted);letter-spacing:.02em}
+.srsb.due{background:color-mix(in srgb,var(--a) 14%,transparent);border-color:transparent;color:var(--a)}
+.srsb.new{background:color-mix(in srgb,#16a34a 14%,transparent);border-color:transparent;color:#16a34a}
+.srsb.soon{background:color-mix(in srgb,#d08324 16%,transparent);border-color:transparent;color:#d08324}
+/* ================= v5 · mobile-first study layout ================= */
+.pqmeta2{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.pqmeta2 .pqtag{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---- unified carousel navigation (flashcards + PYQ) ---- */
+.navrow2{display:flex;align-items:center;gap:8px;margin-top:14px}
+.navbtn{flex:0 0 auto;min-width:96px;height:48px;padding:0 16px;border-radius:14px;background:var(--surface);border:1px solid var(--border);color:var(--text);display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:13.5px;line-height:1;transition:.16s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.navbtn:hover{border-color:var(--a);color:var(--a)}
+.navbtn:active{transform:scale(.97)}
+.navbtn:disabled{opacity:.38;cursor:not-allowed;transform:none;border-color:var(--border);color:var(--muted)}
+.navbtn .ar{font-size:15px;line-height:1}
+.navbtn .lb2{display:inline}
+.navbtn.ghost{background:var(--soft)}
+.navmid{flex:1;min-width:0;text-align:center}
+.navmid .cnt{font-family:var(--fd);font-weight:800;font-size:13.5px;display:block;font-variant-numeric:tabular-nums}
+.navmid .cnt b{color:var(--a)}
+.navmid .sub2{font-size:10.5px;color:var(--muted);display:block;margin-top:1px;letter-spacing:.03em}
+.bar2{height:5px;background:var(--soft);border-radius:999px;overflow:hidden;margin-top:8px}
+.bar2>i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--a2));border-radius:999px;transition:width .45s}
+
+/* ---- flashcard action grid ---- */
+.fcacts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:11px}
+.fcacts .fcmark,.fcacts .fcstar{width:100%;padding:13px 10px;border-radius:13px;font-size:13.5px;font-weight:700;text-align:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.fcacts .fcstar{background:var(--soft);border:1px solid var(--border);color:var(--muted)}
+.fcacts .fcstar:active{transform:scale(.98)}
+.fcflipbtn{width:100%;justify-content:center;padding:13px;border-radius:13px;margin-top:9px}
+
+/* ---- PYQ action grid ---- */
+.pqact2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.pqact2 .pqbtn{width:100%;justify-content:center;padding:12px 8px;font-size:12.5px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.pqact2 .pqbtn.wide{grid-column:1/-1}
+.pqbtn:active{transform:scale(.98)}
+
+/* ---- options: comfortable tap targets ---- */
+.pqopt{padding:14px 15px;min-height:56px}
+.pqopt .pqlet{width:28px;height:28px;font-size:12.5px}
+
+/* ---- toc strips: compact, swipeable, never taller than needed ---- */
+.pqside{max-height:270px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* v5 fix: visible thin scrollbar so the capped list reads as scrollable */
+.pqside{scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+.pqside::-webkit-scrollbar{width:8px;display:block}
+.pqside::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+.pqside::-webkit-scrollbar-track{background:transparent}
+.pqsidehead{position:sticky;top:0;z-index:2;background:var(--soft);padding:6px 8px 6px}
+.pqitem,.fcitem{padding:10px 10px;min-height:42px}
+.pqitem .pn,.fcitem .fn{width:24px;height:24px}
+.fcitem{font-size:12.5px}
+
+/* ---- tablet ---- */
+@media(max-width:860px){
+ .pqhead{gap:10px;margin-bottom:12px}
+ .pqhead .hint{margin-bottom:0}
+ .pqsplit{gap:12px}
+ .pqside{position:static;top:auto}
+}
+
+/* ---- phones ---- */
+@media(max-width:620px){
+ /* v10: drop the wordmark on phones so the menu gets the width back. */
+ .brand .full,.brand small{display:none}
+ .brand{gap:0}
+ /* v9: ONE menu. The header nav is the phone nav too. Hide the XP/streak chips
+    on phones so the menu gets the full width, and let it scroll if needed. */
+ .chip.lv,.chip.fire{display:none}
+ .hdrnav{flex:1 1 auto;justify-content:flex-start;overflow-x:auto}
+ .hdrnav .nb .nbl{max-width:none}
+
+ .pqhead{flex-direction:column;align-items:stretch}
+ .pqpills{display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -2px;padding:2px}
+ .pqpills::-webkit-scrollbar{display:none}
+ .pqpill{flex:0 0 auto;padding:8px 14px;font-size:12px}
+ .fcpick{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+ .fcpick select{min-width:0;width:100%;font-size:13.5px;padding:11px 10px;text-overflow:ellipsis}
+ /* v5 fix: PYQ mode select needs the full row so "Mixed — all chapters" isn't clipped */
+ #pqMode{grid-column:1/-1}
+ .fcpick .btn{grid-column:1/-1;justify-content:center;padding:11px}
+ .pqsplit{grid-template-columns:1fr;gap:11px}
+ .pqside{max-height:212px}
+ .pqitem,.fcitem{font-size:12px}
+ .pqq{font-size:15px;padding:14px 15px;margin-bottom:12px}
+ .pqa{font-size:13.5px;padding:14px 15px}
+ .pqopt{font-size:13.5px;padding:13px 13px;min-height:54px;gap:10px}
+ .pqopt .pqtxt{line-height:1.4}
+ .navrow2{gap:7px;margin-top:12px}
+ .navbtn{min-width:0;flex:0 0 46px;width:46px;height:46px;padding:0;border-radius:13px}
+ .navbtn .lb2{display:none}
+ .navbtn .ar{font-size:17px}
+ .navmid .cnt{font-size:13px}
+ .navmid .sub2{font-size:10px}
+ .fcacts{gap:8px}
+ .fcacts .fcmark,.fcacts .fcstar{padding:12px 8px;font-size:13px}
+ .fcstage{min-height:0;padding:0}
+ .fcard{min-height:250px}
+ .ff{padding:20px 17px}
+ .ffq{font-size:16.5px;line-height:1.4}
+ .ffa{font-size:14.5px;line-height:1.55}
+ .ffhint{bottom:10px;font-size:9.5px}
+ .fflbl{margin-bottom:11px;font-size:10px}
+ .fcbar{max-width:none;margin-top:9px}
+ .fcprog{font-size:12px;margin-top:7px}
+ .addrow{flex-wrap:wrap}
+ .addrow .inp{min-width:0;width:100%;text-overflow:ellipsis}
+ .addrow .btn{width:100%;justify-content:center}
+ /* v5 fix: shorten the flashcard question placeholder so it doesn't clip at 390px */
+ .pqact2{gap:8px}
+ .pqact2 .pqbtn{padding:12px 6px;font-size:12px}
+ .pqhint{font-size:11.5px}
+ .pqprog{font-size:12px}
+}
+@media(max-width:400px){
+ .navbtn{flex-basis:42px;width:42px;height:44px}
+ .fcacts,.pqact2{gap:7px}
+ .fcacts .fcmark,.fcacts .fcstar{font-size:12.5px;padding:11px 6px}
+ .pqact2 .pqbtn{font-size:11.5px;padding:11px 5px}
+ .pqopt{font-size:13px;padding:12px 11px}
+}
+/* landscape phones: keep the card and the controls on one screen */
+@media(max-height:520px) and (orientation:landscape){
+ .pqside{max-height:150px}
+ .fcstage{min-height:0}
+ .ff{padding:14px 16px}
+ .ffq{font-size:15.5px}.ffa{font-size:14px}
+ .navbtn{height:42px}
+ .fcacts .fcmark,.fcacts .fcstar{padding:10px 8px}
+}
+
+
+/* ===== v11: study notifications ===== */
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line,#e6e8ef)}
+.setrow:last-of-type{border-bottom:0}
+.setrow>div{min-width:0}
+.setrow b{display:block;font-size:13.5px;font-weight:650}
+.setrow span{display:block;font-size:11.5px;opacity:.62;margin-top:2px;line-height:1.35}
+.setrow .inp,.setrow select{max-width:190px}
+.sw{position:relative;flex:0 0 auto;width:44px;height:25px;border-radius:99px;background:#cbd2e0;border:0;cursor:pointer;transition:background .18s}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:19px;height:19px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.28)}
+.sw.on{background:var(--acc,#4f46e5)}
+.sw.on:after{transform:translateX(19px)}
+.nset{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.nset label{font-size:11px;opacity:.62;display:block;margin-bottom:3px}
+.ncat{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.ncat button{font:inherit;font-size:12px;padding:6px 11px;border-radius:99px;border:1px solid var(--line,#d7dbe6);background:transparent;color:inherit;cursor:pointer;opacity:.6}
+.ncat button.on{opacity:1;border-color:var(--acc,#4f46e5);background:color-mix(in srgb,var(--acc,#4f46e5) 13%,transparent);font-weight:600}
+.nprev{margin-top:9px;padding:11px 13px;border-radius:12px;background:color-mix(in srgb,var(--acc,#4f46e5) 8%,transparent);border:1px dashed color-mix(in srgb,var(--acc,#4f46e5) 34%,transparent);font-size:12.5px;line-height:1.45;min-height:40px}
+.nprev em{display:block;font-style:normal;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;opacity:.55;margin-bottom:4px}
+.nstat{font-size:11.5px;opacity:.7;margin-top:8px;line-height:1.5}
+.nbadge{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--acc,#4f46e5) 15%,transparent);margin-left:6px;vertical-align:1px}
+@media(max-width:520px){.nset{grid-template-columns:1fr}}
+
+</style>
 </head>
-<body>
-  <div id="authGate">
-    <div class="auth-card">
-      <h2>Kognis Cloud Sync</h2>
-      <p>Sign in with Google to sync your XP, syllabus, flashcards, SRS, and PYQs across devices.</p>
-      <button id="googleSignInBtn" class="auth-btn" type="button">Continue with Google</button>
-      <button id="offlineContinueBtn" class="auth-btn auth-btn-secondary" type="button">Continue offline</button>
-      <div id="authStatus" class="auth-status"></div>
+<body data-theme="light" data-p="indigo">
+
+<header><div class="hrow">
+  <div class="brand"><span class="logo">◆</span><div><span class="full">Command Center</span><small>CBSE Class 12 · 2027</small></div></div>
+  <div class="sp"></div>
+  <div class="chip lv"><span class="rg"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--border)" stroke-width="3.5"/><circle id="lvRing" cx="18" cy="18" r="15" fill="none" stroke="url(#gH)" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="94.2"/><defs><linearGradient id="gH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--a)"/><stop offset="1" stop-color="var(--a2)"/></linearGradient></defs></svg><b id="lvNum">1</b></span><span class="tx" id="lvXp">0 XP</span></div>
+  <div class="chip fire" id="stChip"></div>
+  <nav class="hdrnav" id="navH" aria-label="Main navigation"></nav>
+  <button class="ib ctx" id="ctxBtn" title="Action"><span class="ctxi" id="ctxIcon">&#9670;</span><span class="ctxl" id="ctxLabel"></span></button>
+</div></header>
+
+<!-- v7: left rail + legacy profile chip + footer gear removed entirely.
+     Desktop navigation now lives in the header; mobile navigation is the bottom bar. -->
+
+
+<div class="wrap">
+
+<section id="v-home" class="view">
+  <div class="qt-strip"><span class="qi">"</span><div><span class="qtxt" id="qtTxt"></span><span class="qby" id="qtBy"></span></div></div>
+  <div class="hero" style="margin-top:16px">
+    <div class="cd"><div class="inner">
+      <div class="lb"><span class="lv"></span>Next paper starts in</div>
+      <div class="sj" id="cdS">—</div>
+      <div class="mt" id="cdM"></div>
+      <div class="cdg">
+        <div class="cdc"><b id="cdD">00</b><span>Days</span></div>
+        <div class="cdc"><b id="cdH">00</b><span>Hours</span></div>
+        <div class="cdc"><b id="cdMi">00</b><span>Mins</span></div>
+        <div class="cdc"><b id="cdSe">00</b><span>Secs</span></div>
+      </div>
+    </div></div>
+    <div class="card">
+      <h2 id="h-ready">Board readiness</h2>
+      <div class="ringwrap">
+        <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--soft)" stroke-width="12"/><circle id="mRing" cx="60" cy="60" r="52" fill="none" stroke="url(#gM)" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .8s"/><defs><linearGradient id="gM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--a)"/><stop offset="1" stop-color="var(--a2)"/></linearGradient></defs></svg><div class="ctr"><b id="mPct">0%</b><span>ready</span></div></div>
+        <div class="mini-s" id="statStrip"></div>
+      </div>
+      <div id="sList" style="margin-top:14px"></div>
     </div>
   </div>
+  <div class="card" style="margin-top:16px">
+    <h2 id="h-plan">Today's plan <span class="n" id="planN">0</span></h2>
+    <div class="planhead" id="planHead"></div>
+    <div class="duesum" id="planSum"></div>
+    <div class="plan" id="planList"></div>
+    <div class="progline" id="planFoot"></div>
+  </div>
+  <div class="two" style="margin-top:16px">
+    <div class="card"><h2 id="h-quests">Today's quests</h2><div id="quests"></div></div>
+    <div class="card"><h2 id="h-tl">Exam timeline <span class="n" id="eCount">0</span></h2><div class="tl" id="tl"></div></div>
+  </div>
+</section>
 
-  <header>
-    <div class="row">
-      <strong>Kognis</strong>
-      <span id="xpReadout" class="mono">XP: 0</span>
+<section id="v-syl" class="view hidden">
+  <div class="card">
+    <h2 id="h-syl">Syllabus &amp; multi-stage revision</h2>
+    <div class="ctl">
+      <input class="inp" id="srch" placeholder="Search a chapter…">
+      <select id="selFilter">
+        <option value="all">All chapters</option>
+        <option value="pending">Pending only</option>
+        <option value="progress">In progress</option>
+        <option value="mastered">Mastered</option>
+      </select>
+      <button class="btn gh sm" id="collapseAll">Collapse all</button>
     </div>
-    <div class="row">
-      <div id="userChip" class="user-chip" style="display:none;">
-        <span id="userName"></span>
-        <button id="signOutBtn" type="button">Sign out</button>
+    <div id="subList"></div>
+  </div>
+</section>
+
+<section id="v-fc" class="view hidden">
+  <div class="card">
+    <div class="pqhead">
+      <div>
+        <h2 id="h-fc">Flashcards <span class="n" id="fcN">0</span></h2>
+        <p class="hint">Active-recall deck built from your chapters, formulas and custom cards. Star the ones you must revise and study the starred set alone.</p>
       </div>
-      <button id="wipeBtn" type="button">Reset progress</button>
+      <div class="pqpills" id="fcPills">
+        <button class="pqpill on" data-f="all">All cards</button>
+        <button class="pqpill" data-f="saved">★ Starred</button>
+        <button class="pqpill" data-f="unknown">Not known</button>
+        <button class="pqpill" data-f="known">✓ Known</button>
+      </div>
     </div>
-  </header>
-
-  <main id="app">
-    <section>
-      <h3>Flashcards</h3>
-      <div class="row" style="margin-bottom:10px;">
-        <select id="fcChapter" onchange="FC.ch=this.value;fcBuild();"></select>
-        <button type="button" onclick="fcRemember()">Flip</button>
-      </div>
-      <div class="card">
-        <div>
-          <div id="fcQ">Loading...</div>
-          <div id="fcA" class="mono"></div>
-          <small id="fcMeta"></small>
+    <div class="fcpick">
+      <select id="fcSub"></select>
+      <select id="fcCh"></select>
+      <button class="btn gh sm" id="fcShuf">↻ Shuffle</button>
+    </div>
+    <div class="pqsplit">
+      <div class="fcwrap">
+        <div class="fcstage"><div class="fcard" id="fcCard">
+          <div class="ff front"><div class="fflbl">Question</div><div class="ffq" id="fcQ">Pick a chapter to start.</div><div class="ffhint">Tap card to flip</div></div>
+          <div class="ff back"><div class="fflbl">Answer</div><div class="ffa" id="fcA"></div><div class="ffhint">Tap to go back</div></div>
+        </div></div>
+        <div class="navrow2">
+          <button class="navbtn" id="fcPrev" aria-label="Previous card"><span class="ar">◀</span><span class="lb2">Back</span></button>
+          <div class="navmid">
+            <span class="cnt"><b id="fcPos">0</b> / <b id="fcTot">0</b></span>
+            <span class="sub2"><b id="fcKno">0</b> marked known</span>
+            <div class="bar2"><i id="fcBar"></i></div>
+          </div>
+          <button class="navbtn" id="fcNext" aria-label="Next card"><span class="lb2">Next</span><span class="ar">▶</span></button>
         </div>
-        <div id="fcGradeBar" class="row">
-          <button type="button" onclick="fcGradeCard(1)">Hard</button>
-          <button type="button" onclick="fcGradeCard(3)">Good</button>
-          <button type="button" onclick="fcGradeCard(5)">Easy</button>
+        <div class="fcacts">
+          <button class="fcmark" id="fcMark">✓ Mark known</button>
+          <button class="fcstar" id="fcStar">☆ Star card</button>
+        </div>
+        <div class="srsgrade" id="fcGrade">
+          <div class="srsq">How well did you recall it? <span id="fcSrsInfo"></span></div>
+          <div class="srsrow">
+            <button class="srsbtn again" id="fcAgain">↺ Again</button>
+            <button class="srsbtn good" id="fcGood">✓ Good</button>
+            <button class="srsbtn easy" id="fcEasy">⚡ Easy</button>
+          </div>
+        </div>
+        <button class="btn sm fcflipbtn" id="fcFlip">↻ Flip card</button>
+        <div class="addrow" style="margin-top:14px">
+          <input class="inp" id="fcQin" placeholder="Your question…">
+          <input class="inp" id="fcAin" placeholder="Answer" style="flex:1.3">
+          <button class="btn sm" id="fcAdd">+ Add</button>
+        </div>
+        <p class="hint" style="margin:10px 0 0">Keyboard: ← → to move, Space to flip, K to mark known, F to star. +5 XP per flip, +15 XP when marked known.</p>
+      </div>
+      <div class="pqside" id="fcSide"></div>
+    </div>
+  </div>
+</section>
+
+<section id="v-fm" class="view hidden">
+  <div class="card">
+    <h2 id="h-fm">Formula sheet <span class="n" id="fmN">0</span></h2>
+    <p class="hint">Full NCERT formula bank for the scoring core subjects — Physics, Chemistry, Mathematics, Accountancy and Economics.</p>
+    <div class="fcpick">
+      <select id="fmSub"></select>
+      <select id="fmCh"></select>
+      <button class="btn gh sm" id="fmAll">All chapters</button>
+    </div>
+    <div id="fmList"></div>
+    <div class="addform">
+      <input class="inp" id="fmNin" placeholder="Name">
+      <input class="inp" id="fmFin" placeholder="Formula" style="font-family:var(--fm)">
+      <input class="inp" id="fmDin" placeholder="Description">
+      <button class="btn sm" id="fmAdd">+ Add</button>
+    </div>
+  </div>
+</section>
+
+<section id="v-pyq" class="view hidden">
+  <div class="card">
+    <div class="pqhead">
+      <div>
+        <h2 id="h-pyq">PYQ Zone · MCQ <span class="n" id="pqN">0</span></h2>
+        <p class="hint">Previous-year board MCQs. Pick a subject, then practise mixed or chapter-wise. Save the important ones for revision and mark questions for later.</p>
+      </div>
+      <div class="pqpills" id="pqPills">
+        <button class="pqpill on" data-f="all">All</button>
+        <button class="pqpill" data-f="saved">★ Saved</button>
+        <button class="pqpill" data-f="marked">🔖 Marked</button>
+        <button class="pqpill" data-f="unsolved">Not solved</button>
+      </div>
+    </div>
+    <div class="fcpick">
+      <select id="pqSub"></select>
+      <select id="pqMode">
+        <option value="mixed">Mixed — all chapters</option>
+        <option value="topic">Topic-wise</option>
+      </select>
+      <button class="btn gh sm" id="pqShuf">↻ Reshuffle</button>
+    </div>
+    <div class="fcpick pqrow2">
+      <select id="pqCh"></select>
+      <select id="pqFilter" disabled style="display:none"></select>
+    </div>
+    <div class="pqsplit">
+      <div class="pqmain">
+        <div id="pqBody"></div>
+        <div class="navrow2">
+          <button class="navbtn" id="pqPrev" aria-label="Previous question"><span class="ar">◀</span><span class="lb2">Back</span></button>
+          <div class="navmid">
+            <span class="cnt"><b id="pqPos">0</b> / <b id="pqTot">0</b></span>
+            <span class="sub2" id="pqStat"></span>
+            <div class="bar2"><i id="pqBar"></i></div>
+          </div>
+          <button class="navbtn" id="pqNext" aria-label="Next question"><span class="lb2">Next</span><span class="ar">▶</span></button>
         </div>
       </div>
-    </section>
+      <div class="pqside" id="pqSide"></div>
+    </div>
+    <p class="pqhint" id="pqKeys">Keyboard: ← → to move, 1–4 to answer, Space to reveal, S to mark solved, F to save, M to mark for later. +20 XP correct · no XP for a wrong answer · +25 XP when marked solved.</p>
+  </div>
+</section>
 
-    <section>
-      <h3>Formulas</h3>
-      <div id="formulasList"></div>
-    </section>
+<section id="v-todo" class="view hidden">
+  <div class="card">
+    <h2 id="h-td">Daily actionable to-do <span class="n" id="tCount">0</span></h2>
+    <div class="qa">
+      <input class="inp" id="tdText" placeholder="What will you study next?">
+      <select id="tdSubj"></select>
+      <select id="tdPri"><option>High</option><option selected>Medium</option><option>Low</option></select>
+      <button class="btn" id="tdAdd">+ Add</button>
+    </div>
+    <div id="tdList"></div>
+    <div class="tb">
+      <button class="btn gh sm" id="clrDone">Clear completed</button>
+      <button class="btn gh sm" id="resetDay">Reset day</button>
+    </div>
+  </div>
+</section>
 
-    <section class="pqact2">
-      <h3>PYQs</h3>
-      <div id="pyqList"></div>
-    </section>
-  </main>
+<section id="v-focus" class="view hidden">
+  <div class="two">
+    <div class="card" id="tcard">
+      <h2 id="h-tm">Focus &amp; mock timer</h2>
+      <button class="ib fsb" id="fsBtn" title="Full screen">⛶</button>
+      <div class="tbody">
+        <div class="mode">
+          <button class="mp on" data-m="pomo">Pomodoro 50/10</button>
+          <button class="mp" data-m="mock">Mock 180/15</button>
+          <button class="mp" data-m="sprint">Sprint 25/5</button>
+        </div>
+        <div class="tring" id="tRingWrap"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--soft)" stroke-width="9"/><circle id="tRing" cx="60" cy="60" r="52" fill="none" stroke="url(#gT)" stroke-width="9" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" style="transition:stroke-dashoffset .9s linear"/><defs><linearGradient id="gT" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--a)"/><stop offset="1" stop-color="var(--a2)"/></linearGradient></defs></svg>
+          <div class="tdisp"><b id="tD">50:00</b><span id="tP">Deep work</span></div>
+        </div>
+        <div class="tbtn">
+          <button class="btn tgo" id="tGo">▶ Start focus block</button>
+          <button class="btn gh sm hidden" id="tReset">↻ Reset</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2 id="h-ml">Mistake log &amp; formula pad</h2>
+      <select id="mlSubj" style="width:100%;margin-bottom:8px"></select>
+      <textarea class="sc" id="mlText" placeholder="Formula, reaction, adjustment, date or recurring mock error…"></textarea>
+      <button class="btn sm" id="mlAdd" style="margin-top:9px">+ Save note</button>
+      <div id="mlList" style="margin-top:13px"></div>
+    </div>
+  </div>
+</section>
 
-  <script>
-    const STORAGE_KEY = "kognis_state_v1";
+<section id="v-rw" class="view hidden">
+  <div class="card">
+    <h2 id="h-lv">Progress &amp; rank</h2>
+    <div class="lvl">
+      <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--soft)" stroke-width="12"/><circle id="rRing" cx="60" cy="60" r="52" fill="none" stroke="url(#gR)" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .8s"/><defs><linearGradient id="gR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--a)"/><stop offset="1" stop-color="var(--a2)"/></linearGradient></defs></svg><div class="ctr"><b id="rLv">1</b><span>level</span></div></div>
+      <div class="lvcard">
+        <div class="rank" id="rRank">Rookie</div>
+        <div class="rankS" id="rSub">0 XP earned</div>
+        <div class="bar"><i id="rBar"></i></div>
+        <div class="mks"><span id="rNow">0 XP</span><span id="rNext">to level 2</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="card"><h2 id="h-rk">Rank ladder <span class="n" id="rkN"></span></h2><p class="hint">Every rank, the XP it costs and exactly how far the next one is.</p><div id="ladder"></div></div>
+  <div class="card"><h2 id="h-st">Lifetime stats</h2><div class="sgrid" id="stats"></div></div>
+  <div class="card"><h2 id="h-cal">Study streak · last 21 days</h2><div class="cal" id="cal"></div><p class="hint" style="margin:12px 0 0">One stage, task, flashcard or focus block lights up the day.</p></div>
+  <div class="card"><h2 id="h-bd">Badges <span class="n" id="bdCount">0</span></h2><div class="bgrid" id="badges"></div></div>
+</section>
+</div>
 
-    function blank() {
-      return {
-        xp: 0,
-        srs: {},
-        fc: { last: null },
-        pyq: { solved: {} },
-        quest: { d: "", stages: 0, tasks: 0, focus: 0, cards: 0, pyq: 0, got: {}, reviews: 0 },
-        _syncedAt: 0
-      };
-    }
+<footer class="app-foot">CBSE Class 12 · 2027</footer>
 
-    let S = loadLocal();
-    window.S = S;
+<div class="ov hidden" id="ov"><div class="md">
+  <div class="sd"><i class="on"></i><i></i></div>
+  <div id="s1">
+    <h2>Set up your workspace</h2>
+    <div class="sbt">Two quick steps. Under twenty seconds.</div>
+    <div class="fl"><label>Candidate name or callsign</label><input class="inp" id="nameIn" placeholder="e.g. aarav, or topper-2027"></div>
+    <div class="fl"><label>Academic stream</label><div class="sg" id="sg"></div></div>
+    <div class="ma"><button class="btn" id="next1">Next →</button></div>
+  </div>
+  <div id="s2" class="hidden">
+    <h2>Core subjects loaded</h2>
+    <div class="sbt" id="coreSum"></div>
+    <div class="fl"><label>Additional / elective subjects</label><div class="eg" id="eg"></div></div>
+    <div class="fl">
+      <button class="btn gh sm" id="cToggle">+ Add a custom subject</button>
+      <div id="cWrap" class="hidden" style="margin-top:12px">
+        <label>Custom subject (state board or niche elective)</label>
+        <div class="cr"><input class="inp" id="cName" placeholder="Subject name"><input class="inp" id="cCode" placeholder="Code"><input class="inp" id="cDate" placeholder="YYYY-MM-DD"><button class="btn sm" id="cAdd">Add</button></div>
+      </div>
+      <div id="cList" style="margin-top:8px;font-size:12.5px;color:var(--muted)"></div>
+    </div>
+    <div class="ma"><button class="btn gh" id="back1">← Back</button><button class="btn" id="finish">Launch dashboard →</button></div>
+  </div>
+</div></div>
 
-    function loadLocal() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? { ...blank(), ...JSON.parse(raw) } : blank();
-      } catch {
-        return blank();
-      }
-    }
+<div class="ov hidden" id="setOv"><div class="md">
+  <h2>Settings</h2>
+  <div class="sbt">All your preferences, in one place.</div>
+  <div class="setrow"><div><b>Candidate name</b><span>Shown in the dashboard greeting</span></div><input class="inp" id="setName"></div>
+  <div class="setrow"><div><b>Academic stream</b><span>Changes the loaded core subjects</span></div><select id="setStream"></select></div>
+  <div class="setrow"><div><b>Theme</b><span>Light or dark mode</span></div><select id="setTheme"><option value="light">☀ Light</option><option value="dark">🌙 Dark</option></select></div>
+  <div class="setrow"><div><b>Colour palette</b><span>Tap a swatch to recolour the app</span></div><div class="pal" id="setPal"></div></div>
+  <div class="setrow"><div><b>Default task priority</b><span>Pre-selected when adding a task</span></div><select id="setPri"><option>High</option><option>Medium</option><option>Low</option></select></div>
+  <div class="setrow"><div><b>Default timer mode</b><span>Loaded when Focus opens</span></div><select id="setTimer"><option value="pomo">Pomodoro 50/10</option><option value="mock">Mock 180/15</option><option value="sprint">Sprint 25/5</option></select></div>
+  <div class="setrow"><div><b>Chapter filter default</b><span>Applied on the Syllabus page</span></div><select id="setFilt"><option value="all">All chapters</option><option value="pending">Pending only</option><option value="progress">In progress</option><option value="mastered">Mastered</option></select></div>
+  <div class="setrow"><div><b>Flashcard order</b><span>How new decks are arranged</span></div><select id="setFcOrd"><option value="chapter">Chapter order</option><option value="shuffle">Shuffle on open</option><option value="remember">Remember where I stopped</option></select></div>
+  <div class="setrow"><div><b>Start-up view</b><span>Which page opens first</span></div><select id="setView"><option value="home">Overview</option><option value="syl">Syllabus</option><option value="fc">Flashcards</option><option value="fm">Formulas</option><option value="pyq">PYQ Zone</option><option value="todo">Tasks</option><option value="focus">Focus</option><option value="rw">Rewards</option></select></div>
+  <div class="setrow"><div><b>Edit subjects &amp; electives</b><span>Reopen the full setup flow</span></div><button class="btn gh sm" id="setEdit">Edit →</button></div>
+  <div class="setrow" id="cloudRow"><div><b>Cloud sync</b><span id="cloudState">Sign in to sync</span></div><div class="ma" style="margin:0;gap:8px"><button class="btn gh sm" id="cloudNow">Sync now</button><button class="btn sm" id="authBtn">Sign in</button></div></div>
+  <div class="setrow"><div><b>Study notifications</b><span id="nSetState">Off — nudge me to study</span></div><button class="sw" id="nToggle" aria-label="Toggle notifications"></button></div>
+  <div id="nBody" class="hidden">
+    <div class="setrow" style="display:block">
+      <div><b>Quiet hours</b><span>No pings during this window (overnight is fine)</span></div>
+      <div class="nset" style="margin-top:9px">
+        <div><label>Pause from</label><input class="inp" id="nFrom" type="time" value="23:00"></div>
+        <div><label>Resume at</label><input class="inp" id="nTo" type="time" value="08:00"></div>
+      </div>
+    </div>
+    <div class="setrow"><div><b>Nudge every</b><span>How often, inside waking hours</span></div><select id="nEvery"><option value="30">30 min</option><option value="45">45 min</option><option value="60">1 hour</option><option value="90">90 min</option><option value="120">2 hours</option><option value="180">3 hours</option></select></div>
+    <div class="setrow" style="display:block">
+      <div><b>Tone</b><span>Mix and match — at least one stays on</span></div>
+      <div class="ncat" id="nCat">
+        <button data-c="flirty" class="on">😳 Flirty</button>
+        <button data-c="funny" class="on">😂 Funny</button>
+        <button data-c="motiv" class="on">⚡ Motivated</button>
+        <button data-c="night" class="on">🌙 Night</button>
+      </div>
+    </div>
+    <div class="setrow"><div><b>Study-aware nudges</b><span>Mentions your pending chapters &amp; streak</span></div><button class="sw on" id="nSmart" aria-label="Toggle study-aware nudges"></button></div>
+    <div class="setrow" style="display:block">
+      <div><b>Preview</b><span>Next nudge you'd receive</span></div>
+      <div class="nprev" id="nPrev"><em>Preview</em>—</div>
+      <div class="nstat" id="nStat"></div>
+    </div>
+    <div class="setrow"><div><b>Send a test now</b><span>Fires immediately, ignores quiet hours</span></div><button class="btn gh sm" id="nTest">Test</button></div>
+  </div>
+  <div class="setrow"><div><b>Reset everything</b><span style="color:#dc2626">Deletes XP, badges and all progress</span></div><button class="btn rd sm" id="wipeBtn">Reset</button></div>
+  <div class="ma"><button class="btn" id="setSave">Done</button></div>
+</div></div>
 
-    function save() {
-      window.S = S;
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
-      } catch {}
-      if (window.kognisCloud) window.kognisCloud.scheduleSync(S);
-    }
+<div class="ov hidden dlgov" id="dlgOv"><div class="md" style="max-width:470px">
+  <h2 id="dlgT">Confirm</h2>
+  <div class="sbt" id="dlgM"></div>
+  <input class="inp hidden" id="dlgIn" style="width:100%;margin-bottom:6px">
+  <textarea class="sc hidden" id="dlgTa" style="min-height:150px;font-family:var(--fm);font-size:11.5px"></textarea>
+  <div class="ma"><button class="btn gh" id="dlgNo">Cancel</button><button class="btn" id="dlgYes">Confirm</button></div>
+</div></div>
 
-    function addXp(amount) {
-      S.xp = (S.xp || 0) + amount;
-      save();
-      renderXp();
-    }
+<div class="toast" id="toast"></div>
 
-    function srsGet(id) {
-      S.srs = S.srs || {};
-      if (!S.srs[id]) S.srs[id] = { reps: 0, interval: 0, ease: 2.5, due: 0 };
-      return S.srs[id];
-    }
+<script>
+"use strict";
+const STORE=(function(){
+ const mem={};let ls=null;
+ try{ls=window.localStorage;ls.setItem("__p","1");ls.removeItem("__p")}catch(e){ls=null}
+ return{get:function(k){if(ls){try{const v=ls.getItem(k);if(v!==null)return v}catch(e){}}return Object.prototype.hasOwnProperty.call(mem,k)?mem[k]:null},
+ set:function(k,v){mem[k]=String(v);if(ls){try{ls.setItem(k,String(v))}catch(e){}}},
+ del:function(k){delete mem[k];if(ls){try{ls.removeItem(k)}catch(e){}}}};
+})();
+const I={
+atom:'<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="10" ry="4.3"/><ellipse cx="12" cy="12" rx="10" ry="4.3" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.3" transform="rotate(120 12 12)"/>',
+flask:'<path d="M9 3h6M10 3v6l-5.6 9A2 2 0 006.1 21h11.8a2 2 0 001.7-3L14 9V3"/><path d="M7.5 15h9"/>',
+book:'<path d="M4 4.5A2.5 2.5 0 016.5 2H20v18H6.5A2.5 2.5 0 004 22z"/><path d="M4 17.5h16"/>',
+sigma:'<path d="M18.5 4h-13l7 8-7 8h13"/>',
+dna:'<path d="M5 2c0 6 14 8 14 14M19 2c0 6-14 8-14 14M5 22c0-2.5 14-2.5 14 0"/><path d="M7.5 6h9M7.5 18h9"/>',
+ledger:'<path d="M5 3h13a2 2 0 012 2v16H7a2 2 0 01-2-2z"/><path d="M9 7.5h7M9 11.5h7M9 15.5h4.5"/>',
+chart:'<path d="M3 21h18"/><rect x="5" y="10" width="4" height="8" rx="1"/><rect x="11" y="6" width="4" height="12" rx="1"/><rect x="17" y="13" width="4" height="5" rx="1"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.6 3 14.4 0 18-3-3.6-3-14.4 0-18z"/>',
+brain:'<path d="M9.5 3A3.5 3.5 0 006 6.5 3 3 0 004.3 12 3 3 0 006 17.4 3 3 0 009.5 21z"/><path d="M14.5 3A3.5 3.5 0 0118 6.5 3 3 0 0119.7 12 3 3 0 0118 17.4 3 3 0 0114.5 21z"/>',
+scale:'<path d="M12 3v18M7.5 21h9M3 8.5l4-3 4 3M3 8.5l2 5h4zM13 8.5l4-3 4 3M13 8.5l2 5h4z"/>',
+users:'<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0112 0M16.5 5.4a3.2 3.2 0 010 5.6M18.5 20a6 6 0 00-3-5.1"/>',
+code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/>',
+dumbbell:'<path d="M3 9v6M6.5 6.5v11M17.5 6.5v11M21 9v6M6.5 12h11"/>',
+bulb:'<path d="M9.5 18h5M10.5 21h3M12 3a6 6 0 00-3.5 10.9V16h7v-2.1A6 6 0 0012 3z"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.6 8.2-8 9-4.4-.8-8-4-8-9V6z"/>',
+trophy:'<path d="M8 4h8v5.5a4 4 0 01-8 0z"/><path d="M8 5.5H5v1.8a3 3 0 003 3M16 5.5h3v1.8a3 3 0 01-3 3M10 17.5h4M9 21h6M12 13.5v4"/>',
+flame:'<path d="M12 2.5s5 4.6 5 9.2a5 5 0 11-10 0c0-1.6.6-3 1.6-4.2.3 1.6 1.2 2.4 2 2.6-.5-3.2 1.4-5.9 1.4-7.6z"/>',
+star:'<path d="M12 3l2.7 5.7 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.6l6.1-.9z"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4"/>',
+bolt:'<path d="M13 2.5L4 14h7l-1 7.5L20 10h-7z"/>',
+crown:'<path d="M3 7.5l4.5 4L12 4l4.5 7.5 4.5-4V19H3z"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5.3l3.3 2"/>',
+moon:'<path d="M20.5 14.2A8.6 8.6 0 019.8 3.5a8.6 8.6 0 1010.7 10.7z"/>',
+sun:'<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M4.2 12H2M22 12h-2.2M5.2 5.2l1.5 1.5M17.3 17.3l1.5 1.5M18.8 5.2l-1.5 1.5M6.7 17.3l-1.5 1.5"/>',
+check:'<path d="M20 6.5L9 17.5l-5-5"/>',
+grid:'<rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>',
+list:'<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+gem:'<path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l-1.5 6L12 21l4.5-12L15 3"/>',
+rocket:'<path d="M5 15c-1.5 1.5-2 6-2 6s4.5-.5 6-2M12 2c4 2 7 6 7 11l-4 4H9l-4-4C5 8 8 4 12 2z"/><circle cx="12" cy="10" r="2"/>',
+cards:'<rect x="4" y="7" width="13" height="13" rx="2"/><path d="M8 3h11a1 1 0 011 1v11"/>',
+sigma2:'<path d="M18 4H6l6 8-6 8h12"/><path d="M8 12h6"/>',
+lock:'<rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 018 0v3"/>',
+medal:'<circle cx="12" cy="15" r="6"/><path d="M8.5 9.5L6 2h12l-2.5 7.5"/>'
+};
+const sv=n=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+(I[n]||I.star)+'</svg>';
+/* ===== v6: GENERATED AVATAR SET (inline SVG, 48x48 viewBox) ================= */
+const AVG=[["geo","indigo","#4f6ef7","#8b5cf6"],["geo","amber","#d08324","#e0a63a"],
+ ["geo","mint","#14a06e","#4fc08d"],["geo","rose","#e0556e","#f08aa0"],
+ ["geo","violet","#7c3aed","#c026d3"],["geo","teal","#0e7490","#22d3ee"]];
+function avDefs(id,g){
+ return '<defs><linearGradient id="g'+id+'" x1="0" y1="0" x2="1" y2="1">'+
+  '<stop offset="0" stop-color="'+g[2]+'"/><stop offset="1" stop-color="'+g[3]+'"/></linearGradient></defs>';
+}
+function avWrap(id,g,body,extra){
+ return '<svg viewBox="0 0 48 48" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true">'+
+  avDefs(id,g)+'<g '+(extra||'')+'>'+body+'</g></svg>';
+}
+const AVATARS=(function(){
+ const out=[];
+ /* --- 6 geometric / monogram --- */
+ const mono=[["A","#4f6ef7","#8b5cf6"],["S","#d08324","#e0a63a"],["K","#14a06e","#4fc08d"],
+  ["R","#e0556e","#f08aa0"],["M","#7c3aed","#c026d3"],["Z","#0e7490","#22d3ee"]];
+ mono.forEach(function(m,i){
+  const id="av-geo-"+(i+1);
+  out.push({id:id,grp:"Geometric",label:"Monogram "+m[0],svg:avWrap(id,m,
+   '<rect x="2" y="2" width="44" height="44" rx="14" fill="url(#g'+id+')"/>'+
+   '<text x="24" y="25" text-anchor="middle" dominant-baseline="central" fill="#fff" '+
+   'font-family="Sora,Inter,sans-serif" font-weight="800" font-size="23">'+m[0]+'</text>')});
+ });
+ /* --- 4 abstract / pattern --- */
+ const abs=[["Rings","#4f6ef7","#8b5cf6",
+   '<circle cx="24" cy="24" r="19" fill="none" stroke="#fff" stroke-width="3" opacity=".95"/>'+
+   '<circle cx="24" cy="24" r="12" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>'+
+   '<circle cx="24" cy="24" r="5" fill="#fff" opacity=".95"/>'],
+  ["Wave","#14a06e","#4fc08d",
+   '<path d="M3 30c5-9 9-9 14 0s9 9 14 0 9-9 14 0" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/>'+
+   '<path d="M3 38c5-9 9-9 14 0s9 9 14 0 9-9 14 0" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" opacity=".55"/>'],
+  ["Dots","#d08324","#e0a63a",
+   (function(){let s="";for(let r=0;r<4;r++)for(let c=0;c<4;c++)
+     s+='<circle cx="'+(11+c*8.7)+'" cy="'+(11+r*8.7)+'" r="'+(r===1&&c===2?3.4:2.3)+'" fill="#fff" opacity="'+(0.45+(r+c)*0.06)+'"/>';return s})()],
+  ["Shard","#e0556e","#f08aa0",
+   '<path d="M24 4l20 40H4z" fill="#fff" opacity=".92"/>'+
+   '<path d="M24 16l11 28H13z" fill="url(#gav-abs-4)" opacity=".55"/>']];
+ abs.forEach(function(a,i){
+  const id="av-abs-"+(i+1),g=[null,a[1],a[2]];
+  out.push({id:id,grp:"Abstract",label:a[0],svg:avWrap(id,g,
+   '<rect x="2" y="2" width="44" height="44" rx="14" fill="url(#g'+id+')"/>'+a[3])});
+ });
+ /* --- 3 study-motif (reuse app icon language, 24-box scaled x2) --- */
+ const stu=[["Book","#4f6ef7","#8b5cf6",I.book],["Atom","#14a06e","#4fc08d",I.atom],["Sigma","#7c3aed","#c026d3",I.sigma]];
+ stu.forEach(function(s,i){
+  const id="av-stu-"+(i+1),g=[null,s[1],s[2]];
+  out.push({id:id,grp:"Study",label:s[0],svg:avWrap(id,g,
+   '<rect x="2" y="2" width="44" height="44" rx="14" fill="url(#g'+id+')"/>'+
+   '<g transform="translate(12 12) scale(1)" fill="none" stroke="#fff" stroke-width="1.7" '+
+   'stroke-linecap="round" stroke-linejoin="round">'+s[3]+'</g>')});
+ });
+ /* --- 3 character-style faces --- */
+ const chr=[[["#4f6ef7","#8b5cf6"],'#f2c9a0','#3b2f2a',0],[["#d08324","#e0a63a"],'#e8b98e','#4a3524',1],[["#14a06e","#4fc08d"],'#f5d3b0','#2f2a26',2]];
+ chr.forEach(function(c,i){
+  const id="av-chr-"+(i+1),g=[null,c[0][0],c[0][1]];
+  const hair=c[3]===0
+   ? '<path d="M13 21a11 11 0 0122 0v-3a11 11 0 00-22 0z" fill="'+c[2]+'"/>'
+   : c[3]===1
+   ? '<path d="M12.5 22a11.5 11.5 0 0123 0v-4a11.5 11.5 0 00-23 0z" fill="'+c[2]+'"/><path d="M31 17c3 2 4 5 4 8h-3z" fill="'+c[2]+'"/>'
+   : '<path d="M12.5 21a11.5 11.5 0 0123 0v-3a11.5 11.5 0 00-23 0z" fill="'+c[2]+'"/><circle cx="24" cy="9" r="4.6" fill="'+c[2]+'"/>';
+  out.push({id:id,grp:"Character",label:"Face "+(i+1),svg:avWrap(id,g,
+   '<rect x="2" y="2" width="44" height="44" rx="14" fill="url(#g'+id+')"/>'+
+   '<circle cx="24" cy="25" r="11.5" fill="'+c[1]+'"/>'+hair+
+   '<circle cx="20" cy="25" r="1.5" fill="#2b2b2b"/><circle cx="28" cy="25" r="1.5" fill="#2b2b2b"/>'+
+   '<path d="M21 30.5c1.6 1.5 4.4 1.5 6 0" fill="none" stroke="#2b2b2b" stroke-width="1.4" stroke-linecap="round"/>')});
+ });
+ return out;
+})();
+const AV_BY_ID={};AVATARS.forEach(function(a){AV_BY_ID[a.id]=a});
+function avOk(id){return !!AV_BY_ID[id]}
+function avHTML(id,cls){
+ const a=AV_BY_ID[id]||AV_BY_ID["av-geo-1"];
+ return '<span class="av '+(cls||"")+'" data-av="'+a.id+'">'+a.svg+'</span>';
+}
 
-    function srsDue(id) {
-      const item = srsGet(id);
-      return !item.due || Date.now() >= item.due;
-    }
 
-    function srsGrade(id, quality) {
-      const item = srsGet(id);
-      if (quality < 3) {
-        item.reps = 0;
-        item.interval = 1;
-      } else {
-        item.reps += 1;
-        item.interval = item.reps === 1 ? 1 : item.reps === 2 ? 6 : Math.round(item.interval * item.ease);
-      }
-      item.ease = Math.max(1.3, +(item.ease + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02))).toFixed(2));
-      item.due = Date.now() + item.interval * 86400000;
-      save();
-    }
+const DB={
+ streams:{
+  pcm:{label:"Science (PCM)",desc:"Physics · Chem · English · Maths",icon:"atom",subs:["042","043","301","041"]},
+  pcb:{label:"Science (PCB)",desc:"Physics · Chem · English · Biology",icon:"dna",subs:["042","043","301","044"]},
+  pcmb:{label:"Science (PCMB)",desc:"Phy · Chem · Eng · Maths · Bio",icon:"flask",subs:["042","043","301","041","044"]},
+  comm_m:{label:"Commerce + Maths",desc:"Accounts · Eng · Eco · Maths · BST",icon:"chart",subs:["055","301","030","041","054"]},
+  comm:{label:"Commerce",desc:"Accounts · Eng · Eco · Business Studies",icon:"ledger",subs:["055","301","030","054"]},
+  hum:{label:"Humanities / Arts",desc:"Geo · Psych · Eng · PolSci · His · Socio",icon:"globe",subs:["029","037","301","028","027","039"]}
+ },
+ subjects:{
+  "042":{name:"Physics",date:"2027-02-16",ic:"atom",ch:["Electric Charges & Fields","Electrostatic Potential & Capacitance","Current Electricity","Moving Charges & Magnetism","Magnetism & Matter","Electromagnetic Induction","Alternating Current","Electromagnetic Waves","Ray Optics & Optical Instruments","Wave Optics","Dual Nature of Radiation & Matter","Atoms","Nuclei","Semiconductor Electronics"]},
+  "043":{name:"Chemistry",date:"2027-02-27",ic:"flask",ch:["Solutions","Electrochemistry","Chemical Kinetics","d- & f-Block Elements","Coordination Compounds","Haloalkanes & Haloarenes","Alcohols, Phenols & Ethers","Aldehydes, Ketones & Carboxylic Acids","Amines","Biomolecules"]},
+  "301":{name:"English Core",date:"2027-03-05",ic:"book",ch:["Flamingo: The Last Lesson","Flamingo: Lost Spring","Flamingo: Deep Water","Flamingo: The Rattrap","Flamingo: Indigo","Flamingo: Poets & Pancakes","Flamingo: Poetry Section","Vistas: The Third Level","Vistas: The Tiger King","Vistas: Journey to the End of the Earth","Vistas: The Enemy","Vistas: On the Face of It","Writing Skills: Notice, Letter, Report, Article"]},
+  "041":{name:"Mathematics",date:"2027-03-09",ic:"sigma",ch:["Relations & Functions","Inverse Trigonometric Functions","Matrices","Determinants","Continuity & Differentiability","Application of Derivatives","Integrals","Application of Integrals","Differential Equations","Vector Algebra","Three Dimensional Geometry","Linear Programming","Probability"]},
+  "044":{name:"Biology",date:"2027-03-25",ic:"dna",ch:["Sexual Reproduction in Flowering Plants","Human Reproduction","Reproductive Health","Principles of Inheritance & Variation","Molecular Basis of Inheritance","Evolution","Human Health & Disease","Microbes in Human Welfare","Biotechnology: Principles & Processes","Biotechnology & its Applications","Organisms & Populations","Ecosystem","Biodiversity & Conservation"]},
+  "055":{name:"Accountancy",date:"2027-02-23",ic:"ledger",ch:["Partnership: Fundamentals","Change in Profit-Sharing Ratio","Admission of a Partner","Retirement / Death of a Partner","Dissolution of Partnership Firm","Accounting for Share Capital","Issue & Redemption of Debentures","Financial Statements of a Company","Analysis of Financial Statements","Accounting Ratios","Cash Flow Statement"]},
+  "030":{name:"Economics",date:"2027-03-16",ic:"chart",ch:["Introduction to Macroeconomics","National Income Accounting","Money & Banking","Determination of Income & Employment","Government Budget & the Economy","Balance of Payments","Indian Economy 1950-1990","Economic Reforms since 1991","Current Challenges of Indian Economy","Development Experience: India & Neighbours"]},
+  "054":{name:"Business Studies",date:"2027-04-01",ic:"bulb",ch:["Nature & Significance of Management","Principles of Management","Business Environment","Planning","Organising","Staffing","Directing","Controlling","Financial Management","Financial Markets","Marketing","Consumer Protection"]},
+  "029":{name:"Geography",date:"2027-02-25",ic:"globe",ch:["Human Geography: Nature & Scope","The World Population","Human Development","Primary Activities","Secondary Activities","Tertiary & Quaternary Activities","Transport & Communication","International Trade","Human Settlements","India: Population & Migration","India: Resources & Development","Planning & Sustainable Development"]},
+  "037":{name:"Psychology",date:"2027-03-02",ic:"brain",ch:["Variations in Psychological Attributes","Self & Personality","Meeting Life Challenges","Psychological Disorders","Therapeutic Approaches","Attitude & Social Cognition","Social Influence & Group Processes","Psychology & Life","Developing Psychological Skills"]},
+  "028":{name:"Political Science",date:"2027-03-19",ic:"scale",ch:["The Cold War Era","End of Bipolarity","US Hegemony in World Politics","Alternative Centres of Power","Contemporary South Asia","International Organisations","Security in the Contemporary World","Environment & Natural Resources","Globalisation","Challenges of Nation-Building","Planned Development & Congress Dominance","India's External Relations","Crisis of Democratic Order","Rise of Popular Movements","Regional Aspirations"]},
+  "027":{name:"History",date:"2027-03-27",ic:"book",ch:["Bricks, Beads & Bones","Kings, Farmers & Towns","Kinship, Caste & Class","Thinkers, Beliefs & Buildings","Through the Eyes of Travellers","Bhakti-Sufi Traditions","An Imperial Capital: Vijayanagara","Peasants, Zamindars & the State","Kings & Chronicles","Colonialism & the Countryside","Rebels & the Raj","Mahatma Gandhi & the Nationalist Movement","Framing the Constitution"]},
+  "039":{name:"Sociology",date:"2027-03-30",ic:"users",ch:["Introducing Indian Society","Demographic Structure","Social Institutions","Market as a Social Institution","Patterns of Social Inequality & Exclusion","Challenges of Cultural Diversity","Structural Change","Cultural Change","Story of Indian Democracy","Change & Development in Rural Society","Change & Development in Industrial Society","Globalisation & Social Change","Mass Media & Communication","Social Movements"]},
+  "048":{name:"Physical Education",date:"2027-02-18",ic:"dumbbell",ch:["Management of Sporting Events","Children & Women in Sports","Yoga as Preventive Measure","Physical Education for CWSN","Sports & Nutrition","Test & Measurement in Sports","Physiology & Injuries in Sports","Biomechanics & Sports","Psychology & Sports","Training in Sports"]},
+  "045":{name:"Biotechnology",date:"2027-02-19",ic:"dna",ch:["Recombinant DNA Technology","Protein Structure & Engineering","Genomics & Bioinformatics","Microbial Culture & Applications","Plant Tissue Culture","Animal Cell Culture","Immunology & Diagnostics","Protein Therapeutics"]},
+  "066":{name:"Entrepreneurship",date:"2027-02-19",ic:"bulb",ch:["Entrepreneurial Opportunity","Entrepreneurial Planning","Enterprise Marketing","Enterprise Growth Strategies","Business Arithmetic","Resource Mobilization"]},
+  "076":{name:"NCC",date:"2027-02-22",ic:"shield",ch:["The NCC","National Integration & Awareness","Drill & Weapon Training","Leadership","Social Service & Community Development","Health & Hygiene"]},
+  "241":{name:"Applied Mathematics",date:"2027-03-09",ic:"sigma",ch:["Numbers, Quantification & Numerical Applications","Algebra","Calculus","Probability Distributions","Inferential Statistics","Index Numbers & Time-Based Data","Financial Mathematics","Linear Programming"]},
+  "302":{name:"Hindi Core",date:"2027-03-13",ic:"book",ch:["आरोह: काव्य खंड","आरोह: गद्य खंड","वितान","अपठित बोध","अभिव्यक्ति और माध्यम","रचनात्मक लेखन"]},
+  "083":{name:"Computer Science",date:"2027-03-31",ic:"code",ch:["Python Revision","Functions","File Handling","Data Structures: Stack","Computer Networks","Database Management","Structured Query Language (SQL)","Interface Python with MySQL"]},
+  "065":{name:"Informatics Practices",date:"2027-03-31",ic:"code",ch:["Data Handling using Pandas","Data Visualization (Matplotlib)","Database Query using SQL","Introduction to Computer Networks","Societal Impacts"]}
+ },
+ electives:["048","045","066","076","241","302","083","065"]
+};
+const STAGES=["Concept & NCERT theory read","NCERT in-text & back exercises","10-year PYQs completed","3-hour timed sample paper"];
+const T="T10:30:00+05:30",KEY="acc_board_2027_v4",QKEY="acc_board_quote_idx";
+const RANKS=[
+ {n:"Rookie",ic:"bolt",d:"You showed up. That already beats most."},
+ {n:"Cadet",ic:"shield",d:"A routine is forming. Keep the streak alive."},
+ {n:"Scholar",ic:"book",d:"NCERT theory is becoming familiar."},
+ {n:"Analyst",ic:"chart",d:"You spot question patterns now."},
+ {n:"Strategist",ic:"target",d:"You revise by weakness, not by mood."},
+ {n:"Contender",ic:"flame",d:"PYQs no longer scare you."},
+ {n:"Topper",ic:"star",d:"Consistent across every subject."},
+ {n:"Board Slayer",ic:"medal",d:"Full-length mocks on demand."},
+ {n:"Legend",ic:"crown",d:"The exam hall is just another Tuesday."},
+ {n:"Grandmaster",ic:"gem",d:"You teach the chapter better than the book."},
+ {n:"Immortal",ic:"trophy",d:"Syllabus finished, revision on loop."},
+ {n:"Mythic",ic:"rocket",d:"Nothing left to fear on result day."}
+];
+const PALS=[["indigo","Indigo violet","#4f6ef7","#8b5cf6"],["amber","Warm amber","#d08324","#e0a63a"],["mint","Sage mint","#14a06e","#4fc08d"],["rose","Rose pink","#e0556e","#f08aa0"]];
+const BADGES=[
+ {id:"first",ic:"bolt",n:"First Spark",d:"Check 1 stage"},
+ {id:"chap",ic:"check",n:"Chapter Clean",d:"Master 1 chapter"},
+ {id:"u50",ic:"grid",n:"Fifty Units",d:"50 units done"},
+ {id:"u150",ic:"gem",n:"Grinder",d:"150 units done"},
+ {id:"s50",ic:"target",n:"Halfway Hero",d:"Any subject 50%"},
+ {id:"s100",ic:"crown",n:"Subject Slayer",d:"Any subject 100%"},
+ {id:"st3",ic:"flame",n:"Warm Up",d:"3-day streak"},
+ {id:"st7",ic:"flame",n:"On Fire",d:"7-day streak"},
+ {id:"st21",ic:"rocket",n:"Unstoppable",d:"21-day streak"},
+ {id:"f5",ic:"clock",n:"Focused",d:"5 focus blocks"},
+ {id:"f25",ic:"trophy",n:"Deep Diver",d:"25 focus blocks"},
+ {id:"mock",ic:"star",n:"Hall Ready",d:"Finish 1 full mock"},
+ {id:"fc50",ic:"cards",n:"Card Shark",d:"50 flashcard flips"},
+ {id:"fc200",ic:"gem",n:"Memory Master",d:"200 flashcard flips"},
+ {id:"fck50",ic:"brain",n:"Total Recall",d:"50 cards marked known"},
+ {id:"fml25",ic:"sigma2",n:"Formula Fiend",d:"25 formulas added"},
+ {id:"early",ic:"sun",n:"Early Bird",d:"Study before 6:30 am"},
+ {id:"night",ic:"moon",n:"Night Owl",d:"Study after 11 pm"},
+ {id:"t50",ic:"list",n:"Task Machine",d:"50 tasks done"},
+ {id:"lv5",ic:"shield",n:"Level 5",d:"Reach level 5"},
+ {id:"lv10",ic:"crown",n:"Level 10",d:"Reach level 10"},
+ {id:"pyq20",ic:"target",n:"PYQ Hunter",d:"Solve 20 PYQ MCQs"},
+ {id:"all",ic:"trophy",n:"Board Ready",d:"100% readiness"}
+];
+const NAV=[["home","grid","Overview"],["syl","list","Syllabus"],["fc","cards","Flashcards"],["fm","sigma2","Formulas"],["pyq","target","PYQ Zone"],["todo","check","Tasks"],["focus","clock","Focus"],["rw","trophy","Rewards"]];
+const QUOTES=[
+ ["The secret of getting ahead is getting started.","Mark Twain"],
+ ["It always seems impossible until it's done.","Nelson Mandela"],
+ ["Success is the sum of small efforts repeated day in and day out.","Robert Collier"],
+ ["Don't watch the clock; do what it does. Keep going.","Sam Levenson"],
+ ["The expert in anything was once a beginner.","Helen Hayes"],
+ ["Discipline is the bridge between goals and accomplishment.","Jim Rohn"],
+ ["You don't have to be great to start, but you have to start to be great.","Zig Ziglar"],
+ ["Little by little, one travels far.","J.R.R. Tolkien"],
+ ["Push yourself, because no one else is going to do it for you.","Unknown"],
+ ["The future depends on what you do today.","Mahatma Gandhi"],
+ ["Study while others are sleeping; work while others are loafing.","William A. Ward"],
+ ["Your only limit is the amount of effort you're willing to give.","Unknown"],
+ ["Hard work beats talent when talent doesn't work hard.","Tim Notke"],
+ ["A little progress each day adds up to big results.","Unknown"],
+ ["Don't stop when you're tired. Stop when you're done.","Unknown"],
+ ["Motivation gets you started, habit keeps you going.","Jim Ryun"],
+ ["Concentrate all your thoughts upon the work at hand.","Alexander Graham Bell"],
+ ["The pain of discipline weighs ounces; regret weighs tons.","Jim Rohn"],
+ ["Dream big, start small, but most of all, start.","Simon Sinek"],
+ ["Believe you can and you're halfway there.","Theodore Roosevelt"],
+ ["Quality is not an act, it is a habit.","Aristotle"],
+ ["Energy and persistence conquer all things.","Benjamin Franklin"],
+ ["There is no substitute for hard work.","Thomas Edison"],
+ ["Start where you are. Use what you have. Do what you can.","Arthur Ashe"],
+ ["The best way to predict your future is to create it.","Abraham Lincoln"],
+ ["Perseverance is many short races one after another.","Walter Elliot"],
+ ["You miss 100% of the shots you don't take.","Wayne Gretzky"],
+ ["Act as if what you do makes a difference. It does.","William James"],
+ ["Opportunities don't happen. You create them.","Chris Grosser"],
+ ["Nothing will work unless you do.","Maya Angelou"],
+ ["Courage is one step ahead of fear.","Coleman Young"],
+ ["Winners are not people who never fail, but people who never quit.","Unknown"],
+ ["The way to get started is to quit talking and begin doing.","Walt Disney"],
+ ["What we learn with pleasure we never forget.","Alfred Mercier"],
+ ["An investment in knowledge pays the best interest.","Benjamin Franklin"],
+ ["Education is the most powerful weapon you can use to change the world.","Nelson Mandela"],
+ ["Learning never exhausts the mind.","Leonardo da Vinci"],
+ ["Strive for progress, not perfection.","Unknown"],
+ ["If you get tired, learn to rest, not to quit.","Banksy"],
+ ["Great things never came from comfort zones.","Unknown"],
+ ["It's not that I'm so smart, I just stay with problems longer.","Albert Einstein"],
+ ["Do the hard jobs first. The easy jobs will take care of themselves.","Dale Carnegie"],
+ ["Small daily improvements are the key to staggering long-term results.","Unknown"],
+ ["Arise, awake, and stop not till the goal is reached.","Swami Vivekananda"],
+ ["The difference between ordinary and extraordinary is that little extra.","Jimmy Johnson"]
+];
+const QI=(function(){
+ let v=parseInt(STORE.get(QKEY)||"-1",10);
+ if(isNaN(v))v=-1;
+ v=(v+1)%QUOTES.length;
+ STORE.set(QKEY,v);
+ return v;
+})();
 
-    function srsLabel(item) {
-      if (!item || !item.reps) return "New";
-      return srsDue(item.id || "") ? "Due" : `Interval ${item.interval}d`;
-    }
+const $=s=>document.querySelector(s),$$=s=>[].slice.call(document.querySelectorAll(s));
+const esc=s=>(s+"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const cap=s=>(s||"").replace(/\b([a-z])/g,(m,c)=>c.toUpperCase());
+function blank(){return{name:"",stream:"",subjects:[],custom:[],chapters:{},todos:[],mistakes:[],theme:"light",p:"indigo",filter:"all",view:"home",open:{},co:{},xp:0,badges:[],streak:0,last:"",days:[],stats:{units:0,tasks:0,blocks:0,mocks:0,mins:0,flips:0,known:0,fadd:0,pyq:0},quest:{d:"",stages:0,tasks:0,focus:0,cards:0,got:{},reviews:0},fc:{known:{},custom:{},xp:{}},formulas:{},pyq:{solved:{},saved:{},marked:{}},
+ srs:{},srslog:{},planDone:{d:"",ids:{}},prefs:{defPri:"Medium",defTimer:"pomo",fcOrder:"chapter"},
+ profile:{avatar:"av-geo-1",tagline:"",joined:""}}}
+try{Object.defineProperty(window,"S",{get:function(){return S},set:function(v){S=v},configurable:true})}catch(e){window.S=S}
+let S=(function(){try{const r=STORE.get(KEY);return r?Object.assign(blank(),JSON.parse(r)):null}catch(e){return null}})();
+if(!S)S=blank();window.S=S;
+function save(){try{STORE.set(KEY,JSON.stringify(S))}catch(e){}try{window.S=S}catch(e){}}window.S=S;
+function toast(m,ic){const t=$("#toast");t.innerHTML=(ic?sv(ic):"")+"<span>"+m+"</span>";t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove("on")},2200)}
 
-    function renderXp() {
-      const el = document.getElementById("xpReadout");
-      if (el) el.textContent = `XP: ${S.xp || 0}`;
-    }
+/* in-app dialog: browsers block confirm/prompt inside embedded previews */
+let DLG=null;
+function dialog(o){
+ DLG=o||{};
+ $("#dlgT").textContent=o.title||"Confirm";
+ $("#dlgM").innerHTML=o.msg||"";
+ const inp=$("#dlgIn"),ta=$("#dlgTa");
+ inp.classList.toggle("hidden",!o.input);
+ ta.classList.toggle("hidden",!o.textarea);
+ if(o.input){inp.value=o.value||"";inp.placeholder=o.placeholder||""}
+ if(o.textarea){ta.value=o.value||"";ta.placeholder=o.placeholder||""}
+ const yes=$("#dlgYes");
+ yes.textContent=o.ok||"Confirm";
+ yes.classList.toggle("rd",!!o.danger);
+ $("#dlgNo").textContent=o.cancel||"Cancel";
+ $("#dlgNo").classList.toggle("hidden",!!o.hideCancel);
+ $("#dlgOv").classList.remove("hidden");
+ setTimeout(function(){if(o.input)inp.focus();else if(o.textarea){ta.focus();if(o.select)ta.select()}},60);
+}
+function closeDlg(){$("#dlgOv").classList.add("hidden");DLG=null}
+$("#dlgNo").onclick=function(){const c=DLG&&DLG.onCancel;closeDlg();if(c)c()};
+$("#dlgYes").onclick=function(){
+ const o=DLG;if(!o)return;
+ const val=o.input?$("#dlgIn").value:(o.textarea?$("#dlgTa").value:null);
+ closeDlg();
+ if(o.onOk)o.onOk(val);
+};
+$("#dlgIn").addEventListener("keydown",function(e){if(e.key==="Enter")$("#dlgYes").click()});
+$("#dlgOv").addEventListener("click",function(e){if(e.target.id==="dlgOv")$("#dlgNo").click()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){
+ /* v7: the bottom-bar Settings entry opens #setOv, so Escape must close it too. */
+ const st=document.getElementById("setOv");if(st&&!st.classList.contains("hidden")){e.preventDefault();st.classList.add("hidden");return}
+}});
 
-    function renderAll() {
-      renderXp();
-      if (window.fmRender) fmRender();
-      if (window.fcShow) fcShow();
-      if (window.pyqRender) pyqRender();
-    }
+const dt=i=>new Date(i+T),dleft=i=>Math.ceil((dt(i)-Date.now())/864e5);
+const fFull=i=>dt(i).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+const fShort=i=>dt(i).toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+function info(c){if(DB.subjects[c])return Object.assign({code:c},DB.subjects[c]);const x=(S.custom||[]).find(y=>y.code===c);return x?{code:c,name:x.name,date:x.date,ic:"star",ch:[]}:null}
+function subs(){return (S.subjects||[]).map(info).filter(Boolean).sort((a,b)=>dt(a.date)-dt(b.date))}
+function chaptersOf(c){const i=info(c);let base=(i&&i.ch)?i.ch.slice():[];Object.keys(S.chapters[c]||{}).forEach(function(k){if(base.indexOf(k)<0)base.push(k)});return base}
+function ensure(){(S.subjects||[]).forEach(function(c){if(!S.chapters[c])S.chapters[c]={};const i=info(c);((i&&i.ch)||[]).forEach(function(ch){if(!S.chapters[c][ch])S.chapters[c][ch]=[0,0,0,0]})})}
+function cnt(c){let d=0,t=0;Object.keys(S.chapters[c]||{}).forEach(function(k){const a=S.chapters[c][k];d+=a.filter(Boolean).length;t+=4});return{d:d,t:t}}
+function pct(c){const x=cnt(c);return x.t?Math.round(x.d/x.t*100):0}
+function total(){let d=0,t=0;(S.subjects||[]).forEach(function(c){const x=cnt(c);d+=x.d;t+=x.t});return{d:d,t:t,p:t?Math.round(d/t*100):0}}
 
-    document.getElementById("wipeBtn")?.addEventListener("click", () => {
-      S = blank();
-      window.S = S;
-      if (window.fcResetState) window.fcResetState();
-      if (window.fmResetState) window.fmResetState();
-      if (window.pyqReset) window.pyqReset();
-      save();
-      renderAll();
+const need=L=>200*(L-1)+25*(L-1)*(L-2);
+function lvOf(x){let L=1;while(x>=need(L+1))L++;return L}
+const rankOf=L=>RANKS[Math.min(L-1,RANKS.length-1)];
+function addXp(n,e){
+ const before=lvOf(S.xp);S.xp=Math.max(0,S.xp+n);
+ if(n>0&&e)pop("+"+n+" XP",e);
+ const after=lvOf(S.xp);
+ if(after>before){confetti();toast("Level "+after+" — "+rankOf(after).n+"!","crown")}
+ checkBadges();
+}
+function pop(txt,e){
+ const d=document.createElement("div");d.className="xpop";d.textContent=txt;
+ const r=(e&&e.getBoundingClientRect)?e.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0};
+ d.style.left=(r.left+r.width/2-18)+"px";d.style.top=(r.top-6)+"px";
+ document.body.appendChild(d);setTimeout(function(){d.remove()},1100);
+}
+function confetti(){
+ const cs=["#4f6ef7","#8b5cf6","#16a34a","#f59e0b","#ef4444","#06b6d4"];
+ for(let i=0;i<46;i++){const d=document.createElement("div");d.className="cfti";
+  d.style.left=Math.random()*100+"vw";d.style.background=cs[i%cs.length];
+  d.style.animationDuration=(1.6+Math.random()*1.4)+"s";d.style.animationDelay=(Math.random()*.35)+"s";
+  d.style.borderRadius=Math.random()>.5?"50%":"2px";
+  document.body.appendChild(d);setTimeout(function(){d.remove()},3200);}
+}
+function touchDay(){
+ const d=today();
+ if(S.last===d)return;
+ const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+ S.streak=(S.last===y)?S.streak+1:1;
+ S.last=d;
+ const set={};(S.days||[]).concat([d]).forEach(function(k){set[k]=1});
+ S.days=Object.keys(set).sort().slice(-60);
+ addXp(20);toast("Day "+S.streak+" streak · +20 XP","flame");
+ if(S.quest.d!==d)S.quest={d:d,stages:0,tasks:0,focus:0,cards:0,pyq:0,got:{},reviews:0};
+ const h=new Date().getHours()+new Date().getMinutes()/60;
+ if(h<6.5)badge("early");
+ if(h>=23)badge("night");
+}
+function badge(id){
+ if(S.badges.indexOf(id)>=0)return;
+ S.badges.push(id);const b=BADGES.find(x=>x.id===id);
+ confetti();toast("Badge unlocked: "+b.n,b.ic);addXp(60);
+}
+function checkBadges(){
+ const t=total(),st=S.stats,L=lvOf(S.xp);
+ if(t.d>=1)badge("first");
+ if(t.d>=50)badge("u50");
+ if(t.d>=150)badge("u150");
+ const anyChap=Object.keys(S.chapters).some(function(c){return Object.keys(S.chapters[c]).some(function(k){return S.chapters[c][k].every(Boolean)})});
+ if(anyChap)badge("chap");
+ (S.subjects||[]).forEach(function(c){if(pct(c)>=50)badge("s50");if(pct(c)>=100&&cnt(c).t>0)badge("s100")});
+ if(S.streak>=3)badge("st3");if(S.streak>=7)badge("st7");if(S.streak>=21)badge("st21");
+ if(st.blocks>=5)badge("f5");if(st.blocks>=25)badge("f25");if(st.mocks>=1)badge("mock");
+ if((st.flips||0)>=50)badge("fc50");if((st.flips||0)>=200)badge("fc200");
+ if((st.known||0)>=50)badge("fck50");if((st.fadd||0)>=25)badge("fml25");
+ if(st.tasks>=50)badge("t50");if((st.pyq||0)>=20)badge("pyq20");if(L>=5)badge("lv5");if(L>=10)badge("lv10");
+ if(t.t>0&&t.p>=100)badge("all");
+}
+const QUESTS=[
+ {k:"stages",g:6,x:40,ic:"check",n:"Clear 6 revision stages"},
+ {k:"cards",g:10,x:35,ic:"cards",n:"Review 10 flashcards"},
+ {k:"tasks",g:4,x:30,ic:"list",n:"Finish 4 daily tasks"},
+ {k:"focus",g:1,x:50,ic:"clock",n:"Complete 1 focus block"},
+ {k:"pyq",g:3,x:45,ic:"target",n:"Answer 3 PYQ MCQs correctly"},
+ {k:"reviews",g:5,x:40,ic:"brain",n:"Clear 5 spaced-repetition reviews"}
+];
+function quest(k,n){
+ if(S.quest.d!==today())S.quest={d:today(),stages:0,tasks:0,focus:0,cards:0,pyq:0,got:{},reviews:0};
+ if(!S.quest.got)S.quest.got={};
+ S.quest[k]=(S.quest[k]||0)+n;
+ const q=QUESTS.find(x=>x.k===k);
+ if(q&&S.quest[k]>=q.g&&!S.quest.got[k]){S.quest.got[k]=1;addXp(q.x);confetti();toast("Quest complete · +"+q.x+" XP","target")}
+ renderQuests();
+}
+
+/* ===== SETUP ===== */
+let D={name:"",stream:"",el:[],cus:[]};
+function openSetup(){
+ D={name:S?S.name:"",stream:S?S.stream:"",el:S?(S.subjects||[]).filter(c=>DB.electives.indexOf(c)>=0):[],cus:S?(S.custom||[]).slice():[]};
+ $("#ov").classList.remove("hidden");step(1);$("#nameIn").value=D.name;
+ $("#cWrap").classList.add("hidden");$("#cToggle").textContent="+ Add a custom subject";
+ sg();eg();cl();
+}
+function step(n){$("#s1").classList.toggle("hidden",n!==1);$("#s2").classList.toggle("hidden",n!==2);$$(".sd i").forEach(function(d,i){d.classList.toggle("on",i<n)})}
+function sg(){
+ $("#sg").innerHTML=Object.keys(DB.streams).map(function(k){const v=DB.streams[k];
+  return '<button class="sc2 '+(D.stream===k?"on":"")+'" data-s="'+k+'"><span class="si">'+sv(v.icon)+'</span><span><b>'+v.label+'</b><i>'+v.desc+'</i></span></button>'}).join("");
+ $$("#sg .sc2").forEach(function(b){b.onclick=function(){D.stream=b.dataset.s;sg()}});
+}
+function eg(){
+ $("#eg").innerHTML=DB.electives.map(function(c){const s=DB.subjects[c],on=D.el.indexOf(c)>=0;
+  return '<label class="ec '+(on?"on":"")+'"><input type="checkbox" data-e="'+c+'" '+(on?"checked":"")+'><span>'+s.name+'<br><small style="color:var(--muted)">Code '+c+' · '+fShort(s.date)+'</small></span></label>'}).join("");
+ $$("#eg input").forEach(function(i){i.onchange=function(){const c=i.dataset.e;if(i.checked)D.el.push(c);else D.el=D.el.filter(x=>x!==c);eg()}});
+}
+function cl(){
+ $("#cList").innerHTML=D.cus.map(function(c,i){return esc(c.name)+" ("+esc(c.code)+", "+c.date+') <a href="#" data-i="'+i+'" style="color:#dc2626;text-decoration:none">✕</a>'}).join("<br>");
+ $$("#cList a").forEach(function(a){a.onclick=function(e){e.preventDefault();D.cus.splice(+a.dataset.i,1);cl()}});
+}
+$("#nameIn").addEventListener("input",function(e){const el=e.target,p=el.selectionStart,v=cap(el.value);if(v!==el.value){el.value=v;try{el.setSelectionRange(p,p)}catch(x){}}});
+$("#cToggle").onclick=function(){
+ const w=$("#cWrap"),open=w.classList.toggle("hidden")===false;
+ $("#cToggle").textContent=open?"− Hide custom subject":"+ Add a custom subject";
+ if(open)$("#cName").focus();
+};
+$("#next1").onclick=function(){
+ D.name=cap($("#nameIn").value.trim());
+ if(!D.name)return toast("Enter your name","bulb");
+ if(!D.stream)return toast("Pick a stream","bulb");
+ $("#coreSum").textContent=DB.streams[D.stream].label+" — "+DB.streams[D.stream].subs.map(c=>DB.subjects[c].name).join(", ");
+ step(2);
+};
+$("#back1").onclick=function(){step(1)};
+$("#cAdd").onclick=function(){
+ const n=$("#cName").value.trim(),c=$("#cCode").value.trim()||("C"+(D.cus.length+1)),d=$("#cDate").value.trim();
+ if(!n||!/^\d{4}-\d{2}-\d{2}$/.test(d))return toast("Need name + date as YYYY-MM-DD","bulb");
+ D.cus.push({name:cap(n),code:c,date:d});
+ $("#cName").value=$("#cCode").value=$("#cDate").value="";cl();toast("Custom subject added","check");
+};
+$("#finish").onclick=function(){
+ if(!S)S=blank();window.S=S;
+ S.name=cap(D.name);S.stream=D.stream;S.custom=D.cus;
+ S.profile=Object.assign(blank().profile,S.profile||{});
+ if(!S.profile.joined)S.profile.joined=today();
+ const set={};DB.streams[D.stream].subs.concat(D.el,D.cus.map(c=>c.code)).forEach(function(c){set[c]=1});
+ S.subjects=Object.keys(set);
+ ensure();save();$("#ov").classList.add("hidden");
+ FC.sub="";FC.ch="__all";FM.sub="";FM.ch="__all";if(window.pyqReset)window.pyqReset();
+ render();
+ toast("Workspace ready. Go get it, "+S.name+".","rocket");
+};
+
+/* ===== SPACED REPETITION SCHEDULER (SM-2 lite) ===== */
+/* Card ids are stable strings:
+     c:<subject>|<chapter>            -> chapter concept card
+     f:<subject>|<chapter>|<index>    -> formula card
+     k:<index>                        -> custom card the user typed in
+   Each entry: {n:reps, e:ease, i:interval in days, d:last reviewed (YYYY-MM-DD), l:last grade} */
+const SRS_STEPS=[1,3,7,16,35,70,140];
+function srsId(kind,sub,ch,idx){
+ if(kind==="c")return "c:"+sub+"|"+ch;
+ if(kind==="f")return "f:"+sub+"|"+ch+"|"+idx;
+ return "k:"+idx;
+}
+function srsGet(id){
+ if(!S.srs)S.srs={};
+ if(!S.srs[id])S.srs[id]={n:0,e:2.5,i:0,d:"",l:""};
+ return S.srs[id];
+}
+function srsDue(e){
+ if(!e.d)return true;                       /* never reviewed */
+ return e.d<=today();                       /* due today or overdue */
+}
+function srsDays(e){
+ if(!e.d)return 0;
+ const a=new Date(e.d+"T00:00:00"),b=new Date(today()+"T00:00:00");
+ return Math.round((b-a)/86400000);
+}
+function srsGrade(id,g){
+ const e=srsGet(id);
+ if(g==="again"){e.n=0;e.i=1;e.e=Math.max(1.3,e.e-0.2)}
+ else if(g==="good"){
+  e.n++;
+  const base=SRS_STEPS[Math.min(e.n,SRS_STEPS.length-1)];
+  e.i=Math.max(1,Math.round(base*(e.e/2.5)));
+  e.e=Math.min(3.0,e.e+0.05);
+ }else{ /* easy */
+  e.n++;
+  const base=SRS_STEPS[Math.min(e.n+1,SRS_STEPS.length-1)];
+  e.i=Math.max(2,Math.round(base*(e.e/2.5)*1.3));
+  e.e=Math.min(3.2,e.e+0.15);
+ }
+ e.d=today();e.l=g;
+ if(!S.srslog)S.srslog={};
+ S.srslog[today()]=(S.srslog[today()]||0)+1;
+ return e;
+}
+function srsLabel(e){
+ if(!e.d)return {t:"New",c:"new"};
+ const n=srsDays(e);
+ if(n<=0)return {t:"Due today",c:"due"};
+ if(n===1)return {t:"Due tomorrow",c:"soon"};
+ return {t:"in "+n+" days",c:"soon"};
+}
+/* Everything that is due right now, across chapters, formulas and custom cards. */
+function srsDueList(limit){
+ const out=[];
+ (S.subjects||[]).forEach(function(c){
+  const i=info(c);if(!i)return;
+  Object.keys(S.chapters[c]||{}).forEach(function(ch){
+   const a=S.chapters[c][ch];
+   if(a.every(Boolean)){                       /* mastered -> concept card enters rotation */
+    const id=srsId("c",c,ch),e=srsGet(id);
+    if(srsDue(e))out.push({id:id,kind:"Concept",sub:c,ch:ch,s:e});
+   }
+  });
+  const fs=(S.formulas&&S.formulas[c])||[];
+  fs.forEach(function(f,idx){
+   const id=srsId("f",c,f.ch,idx),e=srsGet(id);
+   if(srsDue(e))out.push({id:id,kind:"Formula",sub:c,ch:f.ch,name:f.n,s:e});
+  });
+ });
+ Object.keys((S.fc&&S.fc.custom)||{}).forEach(function(k){
+  const id=srsId("k",null,null,k),e=srsGet(id);
+  if(srsDue(e))out.push({id:id,kind:"Card",sub:"",ch:"",name:(S.fc.custom[k][0]||"").slice(0,60),s:e});
+ });
+ out.sort(function(a,b){
+  const an=a.s.d?0:1,bn=b.s.d?0:1;
+  if(an!==bn)return an-bn;                     /* never-seen first, then oldest */
+  return (a.s.d||"").localeCompare(b.s.d||"");
+ });
+ return limit?out.slice(0,limit):out;
+}
+function srsCounts(){
+ const list=srsDueList();
+ return {due:list.length,newc:list.filter(function(x){return !x.s.d}).length};
+}
+/* Reviewing a due item: grade it, log it, award XP and refresh the plan. */
+function srsReview(id,g,e){
+ const ent=srsGrade(id,g);
+ const xp=g==="again"?3:(g==="good"?10:14);
+ S.stats.reviews=(S.stats.reviews||0)+1;
+ addXp(xp,e);touchDay();quest("reviews",1);
+ save();renderPlan();hud();
+ toast("Reviewed · +"+xp+" XP · next "+srsLabel(ent).t.replace("Due ",""),"brain");
+}
+/* ===== TODAY'S PLAN ===== */
+function planIds(){
+ if(!S.planDone||S.planDone.d!==today())S.planDone={d:today(),ids:{}};
+ return S.planDone.ids;
+}
+function planItems(){
+ const ids=planIds(),items=[];
+ srsDueList(4).forEach(function(x){
+  const i=info(x.sub)||{name:""};
+  items.push({id:"srs:"+x.id,ic:"brain",t:x.kind==="Concept"?(x.ch):(x.kind==="Formula"?(x.name||"Formula"):(x.name||"Card")),
+   s:x.kind+" · "+(i.name||"Custom")+(x.ch&&x.kind!=="Concept"?" · "+x.ch:""),
+   v:"+"+10,xp:10,tag:"Review",run:function(){setView("fc")}});
+ });
+ /* next chapter that still needs a revision stage */
+ let nextCh=null;
+ subs().forEach(function(s){
+  Object.keys(S.chapters[s.code]||{}).forEach(function(ch){
+   const a=S.chapters[s.code][ch],n=a.filter(Boolean).length;
+   if(n<4&&!nextCh)nextCh={code:s.code,ch:ch,n:n,sub:s.name};
+  });
+ });
+ if(nextCh)items.push({id:"ch:"+nextCh.code+"|"+nextCh.ch,ic:"list",
+  t:nextCh.ch,s:"Next stage · "+nextCh.sub+" ("+nextCh.n+"/4 done)",v:"+10",xp:10,tag:"Syllabus",
+  run:function(){S.co[nextCh.code]=true;S.open[nextCh.code+"|"+nextCh.ch]=true;save();setView("syl");subjects()}});
+ /* highest priority open task */
+ const t=(S.todos||[]).filter(function(x){return !x.done}).sort(function(a,b){
+  const o={High:0,Medium:1,Low:2};return o[a.pri]-o[b.pri]})[0];
+ if(t)items.push({id:"td:"+t.text,ic:"check",t:t.text,
+  s:"Task · "+t.pri+" priority",v:"+"+(t.pri==="High"?15:t.pri==="Medium"?10:5),
+  xp:t.pri==="High"?15:t.pri==="Medium"?10:5,tag:"Task",
+  run:function(){setView("todo");const i=document.getElementById("tdText");if(i)i.focus()}});
+ /* one focus block if none logged today */
+ if(!(S.quest&&S.quest.d===today()&&S.quest.focus>0))
+  items.push({id:"focus:"+today(),ic:"clock",t:"One focus block",s:"Focus · 50 min deep work",v:"+40",xp:40,tag:"Focus",run:function(){setView("focus")}});
+ /* one PYQ set if none answered today */
+ if(!(S.quest&&S.quest.d===today()&&S.quest.pyq>0))
+  items.push({id:"pyq:"+today(),ic:"target",t:"3 PYQ MCQs",s:"PYQ Zone · mixed practice",v:"+20",xp:20,tag:"PYQ",
+   run:function(){if(window.pyqInit)pyqInit();setView("pyq")}});
+ return items.map(function(x){x.done=!!ids[x.id];return x});
+}
+function renderPlan(){
+ const box=document.getElementById("planList");
+ if(!box)return;
+ const items=planItems(),done=items.filter(function(x){return x.done}).length;
+ const c=srsCounts();
+ const head=document.getElementById("planHead");
+ if(head){
+  const d=subs().filter(function(s){return dt(s.date)-Date.now()>0})[0];
+  const dl=d?Math.max(0,Math.ceil((dt(d.date)-Date.now())/864e5)):null;
+  head.innerHTML='<span class="dchip hot">'+new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"short"})+'</span>'+
+   (d?'<span class="dchip">'+esc(d.name)+' in '+dl+'d</span>':'')+
+   '<span class="dchip">'+c.due+' card'+(c.due===1?"":"s")+' due</span>'+
+   (c.newc?'<span class="dchip">'+c.newc+' new</span>':'');
+ }
+ const sum=document.getElementById("planSum");
+ if(sum)sum.innerHTML='<b>'+(items.length-done)+'</b> item'+(items.length-done===1?"":"s")+' left today · <b>'+done+'</b> cleared';
+ box.innerHTML=items.length?items.map(function(x,i){
+  return '<button class="planrow" data-pi="'+i+'" style="'+(x.done?"opacity:.55":"")+'">'+
+   '<span class="pi">'+sv(x.done?"check":x.ic)+'</span>'+
+   '<span class="pm"><b style="'+(x.done?"text-decoration:line-through":"")+'">'+esc(x.t)+'</b><span>'+esc(x.s)+'</span></span>'+
+   '<span class="pv2">'+(x.done?"✓":x.v)+'</span><span class="pgo">'+(x.done?"":"›")+'</span></button>';
+ }).join(""):'<div class="empty">Nothing due. Outstanding — take the evening off.</div>';
+ const n=document.getElementById("planN");if(n)n.textContent=items.length-done;
+ const foot=document.getElementById("planFoot");
+ if(foot){
+  const tot=(S.stats.reviews||0);
+  foot.innerHTML='<span class="srsb">'+sv("brain")+' '+tot+' total reviews</span>'+
+   '<span class="mb"><i style="width:'+(items.length?Math.round(done/items.length*100):0)+'%"></i></span>'+
+   '<span>'+done+'/'+items.length+' today</span>';
+ }
+ Array.prototype.forEach.call(box.querySelectorAll(".planrow"),function(b){
+  b.onclick=function(){
+   const x=items[+b.dataset.pi];if(!x)return;
+   const ids=planIds();
+   if(x.done){delete ids[x.id];save();renderPlan();return}
+   ids[x.id]=1;save();
+   if(x.id.indexOf("srs:")===0)srsReview(x.id.slice(4),"good",b);
+   else{addXp(x.xp,b);quest(x.tag.toLowerCase()==="task"?"tasks":(x.tag.toLowerCase()==="focus"?"focus":(x.tag.toLowerCase()==="pyq"?"pyq":"stages")),1)}
+   renderPlan();
+   try{x.run()}catch(e){}
+  };
+ });
+}
+/* ===== NAV (v7: desktop header nav + phone bottom bar) ===== */
+function navBtn(n){
+ return '<button class="nb" data-v="'+n[0]+'" data-lbl="'+n[2]+'" aria-label="'+n[2]+'">'+sv(n[1])+'<span class="nbl">'+n[2]+'</span></button>';
+}
+/* v9: ONE menu. The header nav is the only navigation surface on every
+   breakpoint; the phone bottom bar was removed. Settings rides along in the
+   same menu so nothing needs a second entry point. */
+const NAVSET=NAV.concat([["set","shield","Settings"]]);
+(function(){
+ const hd=$("#navH");
+ if(hd){
+  hd.innerHTML=NAVSET.map(navBtn).join("");
+  hd.addEventListener("click",function(e){
+   const b=e.target.closest(".nb");if(!b)return;
+   e.preventDefault();
+   if(b.dataset.v==="set"){openSettings();return}
+   setView(b.dataset.v);
+  });
+ }
+})();
+function syncNav(v){
+ $$("#navH .nb").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});
+}
+function setView(v){
+ S.view=v;save();
+ $$(".view").forEach(function(s){s.classList.add("hidden")});
+ const el=$("#v-"+v);if(el)el.classList.remove("hidden");
+ syncNav(v);
+ if(v==="rw")renderRewards();
+ if(v==="fc"&&window.fcInit)window.fcInit();
+ if(v==="fm"&&window.fmInit)window.fmInit();
+ if(v==="pyq"&&window.pyqInit)window.pyqInit();
+ if(v==="home")renderPlan();
+ try{ctxRender(v)}catch(e){}
+ try{window.scrollTo({top:0,behavior:"smooth"})}catch(e){window.scrollTo(0,0)}
+}
+
+/* ===== v6: RAIL STATE, PROFILE CHIP, CONTEXTUAL HEADER ACTION ===== */
+function isPhone(){try{return window.matchMedia("(max-width:767px)").matches}catch(e){return false}}
+function dispName(){return (S&&S.name)?S.name:"Student"}
+function renderChip(){
+ /* v9: the profile panel and its top-corner avatar slot were removed entirely.
+    Navigation is the only header/bottom-bar content now, so nothing to paint. */
+}
+/* v7: the global "any key toggles the rail" handler and the #railTog binding are
+   gone with the rail itself — no stale keyboard/swipe path can summon it back. */
+
+/* --- contextual header action: one button, page-aware --- */
+function badgesGot(){return (S&&S.badges)?S.badges.length:0}
+function pyqSavedCount(){
+ if(!S||!S.pyq||!S.pyq.saved)return 0;
+ try{return Object.keys(S.pyq.saved).filter(function(k){return S.pyq.saved[k]}).length}catch(e){return 0}
+}
+function nextPaper(){
+ const l=subs();if(!l.length)return null;
+ let n=null;for(let i=0;i<l.length;i++){if(dleft(l[i].date)>=0){n=l[i];break}}
+ return n||l[0];
+}
+function actFor(v){
+ switch(v){
+  case "home":{const p=nextPaper();
+   return p?{ic:"clock",lbl:dleft(p.date)+"d · "+p.name,fn:ctxScrollTl}
+           :{ic:"clock",lbl:"Timeline",fn:ctxScrollTl};}
+  case "syl":{const anyOpen=Object.keys((S&&S.open)||{}).some(function(k){return S.open[k]});
+   return {ic:"list",lbl:anyOpen?"Collapse all":"Expand all",fn:ctxToggleAll};}
+  case "fc":return {ic:"cards",lbl:"Shuffle",fn:ctxShuffleFc};
+  case "fm":return {ic:"sigma2",lbl:"Add formula",fn:ctxAddFormula};
+  case "pyq":return {ic:"star",lbl:"Saved "+pyqSavedCount(),fn:ctxFilterSaved};
+  case "todo":return {ic:"check",lbl:"Add task",fn:ctxAddTask};
+  case "focus":return {ic:"clock",lbl:"Full screen",fn:ctxFullscreen};
+  case "rw":return {ic:"medal",lbl:"Badges "+badgesGot()+"/"+BADGES.length,fn:ctxScrollBadges};
+ }
+ return {ic:"grid",lbl:"Overview",fn:null};
+}
+function ctxRender(v){
+ if(!S||!S.stream)return;
+ v=v||S.view||"home";
+ const a=actFor(v),btn=$("#ctxBtn");
+ if(!btn)return;
+ const ic=$("#ctxIcon"),lb=$("#ctxLabel");
+ if(ic)ic.innerHTML=sv(a.ic);
+ if(lb)lb.textContent=a.lbl;
+ btn.setAttribute("aria-label",a.lbl);
+ btn.setAttribute("title",a.lbl);
+ btn._fn=a.fn;
+}
+function ctxRefresh(v){try{ctxRender(v)}catch(e){}}
+$("#ctxBtn").onclick=function(){const f=$("#ctxBtn")._fn;if(typeof f==="function"){try{f()}catch(e){}}};
+function ctxScrollTl(){const el=$("#tl");if(el)el.scrollIntoView({behavior:"smooth",block:"center"})}
+function ctxScrollBadges(){const el=$("#badges");if(el)el.scrollIntoView({behavior:"smooth",block:"center"})}
+/* v7: ONE state function drives both expand/collapse controls. The old corner
+   toggle read S.open (subject accordions) while the syllabus button wrote S.co,
+   so the corner toggle silently did nothing and the two controls disagreed. */
+function anySubjectOpen(){
+ if(!S||!S.co)return false;
+ return Object.keys(S.co).some(function(k){return S.co[k]});
+}
+function setAllSubjects(open){
+ if(!S||!S.stream)return;
+ if(!S.co)S.co={};
+ (S.subjects||[]).forEach(function(c){S.co[c]=!!open});
+ save();
+ if(typeof subjects==="function")subjects();
+ syncExpandLabels();
+}
+function syncExpandLabels(){
+ const open=anySubjectOpen();
+ const b=$("#collapseAll");
+ if(b)b.textContent=open?"Collapse all":"Expand all";
+ try{ctxRefresh(S.view||"home")}catch(e){}
+}
+function ctxToggleAll(){
+ if(!S||!S.stream)return;
+ const open=anySubjectOpen();
+ setAllSubjects(!open);
+ toast(open?"All subjects collapsed":"All subjects expanded","list");
+}
+function ctxShuffleFc(){
+ const b=$("#fcShuf");
+ if(b){b.click();return}
+ if(window.fcInit)try{window.fcInit()}catch(e){}
+ toast("Deck shuffled","cards");
+}
+function ctxAddFormula(){
+ const i=$("#fmNin");
+ if(i){i.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){try{i.focus()}catch(e){}},260)}
+}
+function ctxAddTask(){
+ const i=$("#tdText");
+ if(i){i.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){try{i.focus()}catch(e){}},260)}
+}
+function ctxFilterSaved(){
+ const pill=document.querySelector('#pqPills .pqpill[data-f="saved"]');
+ if(pill){pill.click();return}
+ toast("Open PYQ Zone to see saved questions","star");
+}
+function ctxFullscreen(){
+ const b=$("#fsBtn");
+ if(b){b.click();return}
+ toast("Full screen unavailable here","clock");
+}
+function skin(){document.body.setAttribute("data-theme",S.theme||"light");document.body.setAttribute("data-p",S.p||"indigo")}
+/* v7: keep both expand/collapse controls and the corner label in sync with S.co */
+
+/* ===== SETTINGS ===== */
+/* v7: the rail gear is gone; Settings is reachable from the header action and the bottom bar. */
+function renderPal(){
+ $("#setPal").innerHTML=PALS.map(function(p){return '<button class="sw'+((S.p||"indigo")===p[0]?" on":"")+'" data-p="'+p[0]+'" title="'+p[1]+'" style="background:linear-gradient(135deg,'+p[2]+','+p[3]+')"></button>'}).join("");
+ $$("#setPal .sw").forEach(function(b){b.onclick=function(){S.p=b.dataset.p;skin();save();renderPal();toast(PALS.find(x=>x[0]===S.p)[1],"gem")}});
+}
+function openSettings(){
+ if(!S||!S.stream)return;
+ $("#setName").value=S.name||"";
+ $("#setStream").innerHTML=Object.keys(DB.streams).map(function(k){return '<option value="'+k+'">'+DB.streams[k].label+'</option>'}).join("");
+ $("#setStream").value=S.stream;
+ $("#setTheme").value=S.theme||"light";
+ renderPal();
+ $("#setPri").value=(S.prefs&&S.prefs.defPri)||"Medium";
+ $("#setTimer").value=(S.prefs&&S.prefs.defTimer)||"pomo";
+ $("#setFilt").value=S.filter||"all";
+ $("#setFcOrd").value=(S.prefs&&S.prefs.fcOrder)||"chapter";
+ $("#setView").value=S.view||"home";
+ try{NOTIF.syncUI()}catch(e){}
+ $("#setOv").classList.remove("hidden");
+}
+function closeSettings(){$("#setOv").classList.add("hidden")}
+$("#setOv").addEventListener("click",function(e){if(e.target.id==="setOv")closeSettings()});
+
+$("#setTheme").onchange=function(e){S.theme=e.target.value;skin();save()};
+$("#setName").oninput=function(e){const el=e.target,p=el.selectionStart,v=cap(el.value);if(v!==el.value){el.value=v;try{el.setSelectionRange(p,p)}catch(x){}}S.name=v.trim();save()};
+function applyStream(k){
+ const el=(S.subjects||[]).filter(c=>DB.electives.indexOf(c)>=0),cu=(S.custom||[]).map(c=>c.code);
+ S.stream=k;
+ const set={};DB.streams[k].subs.concat(el,cu).forEach(function(c){set[c]=1});
+ S.subjects=Object.keys(set);
+ ensure();
+ FC.sub="";FC.ch="__all";FM.sub="";FM.ch="__all";if(window.pyqReset)window.pyqReset();
+ save();render();
+ toast("Stream switched to "+DB.streams[k].label,"check");
+}
+$("#setStream").onchange=function(e){
+ const k=e.target.value,oldK=S.stream;
+ if(k===oldK)return;
+ const keep=(S.subjects||[]).filter(function(c){return DB.electives.indexOf(c)>=0||(S.custom||[]).some(x=>x.code===c)});
+ dialog({
+  title:"Switch stream?",
+  msg:"Core subjects change to <b>"+DB.streams[k].label+"</b> ("+DB.streams[k].subs.map(c=>DB.subjects[c].name).join(", ")+").<br><br>Electives, custom subjects, chapter progress, XP and badges are all kept."+(keep.length?"<br><br>Kept extras: "+keep.map(c=>(info(c)||{name:c}).name).join(", "):""),
+  ok:"Switch stream",
+  onOk:function(){applyStream(k);openSettings()},
+  onCancel:function(){$("#setStream").value=oldK}
+ });
+};
+$("#setPri").onchange=function(e){S.prefs.defPri=e.target.value;$("#tdPri").value=e.target.value;save()};
+$("#setTimer").onchange=function(e){
+ S.prefs.defTimer=e.target.value;save();
+ if(!run){md=e.target.value;ph="w";left=TM[md].w;$$(".mp").forEach(function(x){x.classList.toggle("on",x.dataset.m===md)});applyRingSize();tr();syncGo()}
+};
+$("#setFilt").onchange=function(e){S.filter=e.target.value;$("#selFilter").value=e.target.value;save();subjects()};
+$("#setFcOrd").onchange=function(e){S.prefs.fcOrder=e.target.value;save()};
+$("#setView").onchange=function(e){S.view=e.target.value;save()};
+$("#setEdit").onclick=function(){closeSettings();openSetup()};
+$("#setSave").onclick=function(){closeSettings();toast("Settings saved","check")};
+(function(){var b=$("#cloudNow");if(b)b.onclick=function(){if(!CLOUD.ready){toast("Sign in with Google to sync","shield");return}CLOUD.dirty=true;cloudFlush();toast("Syncing…","shield")};})();
+
+/* ===== v11: study notifications ==================================
+   Web Notification API + quiet hours + smart study-aware copy.
+   APP MIGRATION: swap the two marked functions for Capacitor
+   LocalNotifications and the rest of this module is unchanged.
+   ================================================================= */
+const NOTIF=(function(){
+ const K="kognis.notif.v1";
+ const D={on:false,from:"23:00",to:"08:00",every:60,cats:["flirty","funny","motiv","night"],smart:true,last:0,hist:[]};
+ let C=Object.assign({},D);
+ try{const r=STORE.get(K);if(r)C=Object.assign(C,JSON.parse(r))}catch(e){}
+ function persist(){try{STORE.set(K,JSON.stringify(C))}catch(e){}}
+
+ const T={
+  flirty:[
+   "Your flashcards miss you. They told me. Personally. 😳",
+   "Hey. Chapter 4 is looking at you. Come here often? 📖",
+   "I'm not saying you're avoiding me… but your streak is at {streak}. 😔",
+   "Quick question: studying, or thinking about me? Either way — open the app. 💅",
+   "You + revision in the next 10 minutes. I'm not asking. 💅",
+   "We were doing so well. Then you left me on read for {gap}. 🥲",
+   "Your desk called. It wants you back. It's a little dramatic about it. 🪑",
+   "One chapter. Then I'll stop flirting with your notifications. Promise. 😌"
+  ],
+  funny:[
+   "Breaking news: your syllabus has filed a missing person report. 📰",
+   "Your topper classmate just did 2 chapters. Just saying. 🐍",
+   "Physics called. It said \"it's not you, it's me.\" It's you. 📉",
+   "Notification #{n}. I'm starting to think you don't love me back. 😤",
+   "Your textbook is getting cold. Come sit with it. 🔥",
+   "Revision status: legally a cold case. Detective you, please report. 🕵️",
+   "{gap} of silence. Your {pending} pending chapters have formed a union. ✊",
+   "You've got {pending} chapters pending. That's not a to-do list, that's a horror film. 🎬"
+  ],
+  motiv:[
+   "One page. That's it. Then you can go back to scrolling. 🤝",
+   "10 minutes now saves 3 hours of panic later. Math checks out. 🧠",
+   "You don't need motivation, you need momentum. One question. Go. ⚡",
+   "Future-you is watching. Make them proud. 🌟",
+   "Small reps. Big rank. You know the drill. 📈",
+   "Discipline is just a decision you already made. Honour it. 🎯",
+   "{pending} chapters left. Not 100. {pending}. That's it. 🧩",
+   "Nobody's coming to save this syllabus. Good thing you don't need saving. 🛡️"
+  ],
+  night:[
+   "Last call before quiet hours. One revision block, then sleep. 😴",
+   "Sleep is a study tool. But first — 15 minutes on PYQs. 🌙",
+   "Tomorrow's exam doesn't care that you're tired. Study now, sleep after. 🎯",
+   "Quiet hours start soon. Bank one more block before they do. 🌒",
+   "Rise and revise. ☀️ Quiet hours are over — no excuses left.",
+   "Good morning. Your brain rebooted. Use it. 🧠",
+   "08:00. Coffee optional. Revision mandatory. ☕",
+   "New day, same syllabus. Let's chip at it. 🔨"
+  ]
+ };
+const CAT={flirty:"Flirty",funny:"Funny",motiv:"Motivated",night:"Night"};
+
+ /* ---- time helpers ---- */
+ function mins(hhmm){const p=(hhmm||"0:0").split(":");return (parseInt(p[0],10)||0)*60+(parseInt(p[1],10)||0)}
+ function nowM(d){d=d||new Date();return d.getHours()*60+d.getMinutes()}
+ function inQuiet(d){
+  const a=mins(C.from),b=mins(C.to),n=nowM(d);
+  if(a===b)return false;
+  return a<b ? (n>=a&&n<b) : (n>=a||n<b);   /* overnight wrap */
+ }
+ function hhmm(m){m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")}
+ function nextWindow(d){
+  d=d||new Date();
+  if(!inQuiet(d))return null;
+  const b=mins(C.to),n=nowM(d);
+  let add=(b>n)?(b-n):(1440-n+b);
+  const t=new Date(d.getTime()+add*60000);
+  return {at:t,label:hhmm(b),inMins:add};
+ }
+
+ /* ---- study context, pulled from live app state ---- */
+ function ctx(){
+  let pending=0,subs=0;
+  try{
+   const ch=(S&&S.chapters)||{};
+   Object.keys(ch).forEach(function(k){
+    const arr=ch[k]||[];
+    arr.forEach(function(v){if(v==="done"||v===2||v===true)return;pending++;});
+   });
+   subs=(S&&S.subjects||[]).length;
+   /* fall back to syllabus DB when nothing tracked yet */
+   if(!pending&&DB&&DB.subjects){
+    let tot=0;Object.keys(DB.subjects).forEach(function(c){tot+=(DB.subjects[c].ch||[]).length});
+    pending=Math.max(0,tot-0);
+   }
+  }catch(e){}
+  const streak=(S&&S.streak)||0;
+  const last=(S&&S.last)||"";
+  let gap="a while";
+  try{
+   if(last){
+    const d=Math.max(0,Math.round((Date.now()-new Date(last+"T00:00:00").getTime())/86400000));
+    gap=d<=1?"a day":d+" days";
+   }
+  }catch(e){}
+  return {pending:pending,streak:streak,gap:gap,subs:subs};
+ }
+
+ function pick(){
+  const cats=(C.cats&&C.cats.length)?C.cats:["motiv"];
+  /* night pool auto-selects morning vs evening lines by clock */
+  let pool=[];
+  cats.forEach(function(c){
+   const arr=T[c]||[];
+   if(c==="night"){
+    const h=new Date().getHours();
+    arr.forEach(function(s,i){
+     const morning=i>=4;
+     if((h<12&&morning)||(h>=12&&!morning))pool.push(s);
     });
+   }else arr.forEach(function(s){pool.push(s)});
+  });
+  if(!pool.length)pool=T.motiv.slice();
+  const c=ctx();
+  let out=null,tries=0;
+  while(tries++<24){
+   let s=pool[Math.floor(Math.random()*pool.length)];
+   s=s.replace(/\{pending\}/g,c.pending).replace(/\{streak\}/g,c.streak).replace(/\{gap\}/g,c.gap);
+   if(C.smart||s.indexOf("{")<0){
+    /* avoid repeating anything from the recent history */
+    if(C.hist.indexOf(s)<0||tries>18){out=s;break}
+   }
+  }
+  if(!out)out=pool[Math.floor(Math.random()*pool.length)];
+  if(!C.smart)out=out.replace(/\{pending\}/g,"a few").replace(/\{streak\}/g,"0").replace(/\{gap\}/g,"a while");
+  C.hist=[out].concat(C.hist).slice(0,6);
+  C.last=Date.now();persist();
+  return out;
+ }
 
-    window.save = save;
-    window.addXp = addXp;
-    window.srsGrade = srsGrade;
-    window.srsDue = srsDue;
-    window.srsGet = srsGet;
-    window.srsLabel = srsLabel;
-    window.renderAll = renderAll;
+ /* ---- permission ---- */
+ function supported(){return typeof window!=="undefined"&&"Notification" in window}
+ function perm(){return supported()?Notification.permission:"unsupported"}
+ function requestPerm(){
+  if(!supported())return Promise.resolve("unsupported");
+  if(Notification.permission==="granted")return Promise.resolve("granted");
+  try{return Notification.requestPermission()}catch(e){return Promise.resolve("denied")}
+ }
 
-    window.addEventListener("beforeunload", () => {
-      save();
-      if (window.kognisCloud) window.kognisCloud.pushNow(S);
+ /* ---- delivery ---------------------------------------------------
+    APP MIGRATION POINT #1 — replace the body of fire() with
+    LocalNotifications.schedule({notifications:[{id:1,title:..,body:..}]})
+    ------------------------------------------------------------------ */
+ function fire(text,force){
+  const body=text||pick();
+  /* APP MIGRATION POINT #2 — foreground in-app banner */
+  try{toast(body,"bolt")}catch(e){}
+  try{
+   if(supported()&&Notification.permission==="granted"){
+    const n=new Notification("Kognis ⚡",{body:body,tag:"kognis-nudge",renotify:true,icon:undefined,badge:undefined});
+    n.onclick=function(){try{window.focus();n.close()}catch(e){}};
+    setTimeout(function(){try{n.close()}catch(e){}},45000);
+   }
+  }catch(e){}
+  try{
+   const ev=new CustomEvent("kognis:nudge",{detail:{text:body,forced:!!force}});
+   window.dispatchEvent(ev);
+  }catch(e){}
+  return body;
+ }
+
+ /* ---- scheduler ---- */
+ let timer=null;
+ function tick(){
+  if(!C.on)return;
+  if(inQuiet())return;
+  const every=Math.max(15,parseInt(C.every,10)||60)*60000;
+  if(Date.now()-(C.last||0)<every)return;
+  fire();
+ }
+ function start(){
+  stop();
+  if(!C.on)return;
+  timer=setInterval(tick,30000);           /* 30s heartbeat; throttled when hidden */
+  setTimeout(tick,4000);
+  try{
+   document.addEventListener("visibilitychange",function(){
+    if(!document.hidden)tick();
+   });
+  }catch(e){}
+ }
+ function stop(){if(timer){clearInterval(timer);timer=null}}
+
+ /* ---- status + preview ---- */
+ function status(){
+  const c=ctx();
+  if(!C.on)return "Off — turn on to get nudges while the app is open.";
+  if(!supported())return "This browser can't show system notifications — in-app banners only.";
+  if(Notification.permission==="denied")return "Blocked by the browser. Re-allow notifications in site settings.";
+  if(Notification.permission!=="granted")return "Tap the switch again to grant permission.";
+  const q=nextWindow();
+  if(q)return "Quiet hours active — next nudge at "+q.label+" ("+Math.round(q.inMins/60*10)/10+"h).";
+  const nxt=new Date((C.last||Date.now())+Math.max(15,parseInt(C.every,10)||60)*60000);
+  return "Active · every "+C.every+" min · next around "+String(nxt.getHours()).padStart(2,"0")+":"+String(nxt.getMinutes()).padStart(2,"0")+" · "+c.pending+" chapters pending.";
+ }
+
+ /* ---- settings UI ---- */
+ function syncUI(){
+  const t=$("#nToggle"),body=$("#nBody");
+  if(!t)return;
+  t.classList.toggle("on",!!C.on);
+  body.classList.toggle("hidden",!C.on);
+  $("#nFrom").value=C.from;$("#nTo").value=C.to;
+  $("#nEvery").value=String(C.every);
+  $("#nSmart").classList.toggle("on",!!C.smart);
+  $$("#nCat button").forEach(function(b){b.classList.toggle("on",C.cats.indexOf(b.dataset.c)>=0)});
+  $("#nSetState").textContent=C.on?("On · quiet "+C.from+"–"+C.to):"Off — nudge me to study";
+  $("#nStat").textContent=status();
+  const p=$("#nPrev");
+  if(p)p.innerHTML="<em>Preview</em>"+esc(preview());
+ }
+ let _pv=null;
+ function preview(){
+  if(!_pv)_pv=pick();
+  return _pv;
+ }
+ function refreshPreview(){_pv=null;const p=$("#nPrev");if(p)p.innerHTML="<em>Preview</em>"+esc(preview());const s=$("#nStat");if(s)s.textContent=status()}
+
+ function bind(){
+  const t=$("#nToggle");
+  if(!t||t._b)return;t._b=1;
+  t.onclick=function(){
+   C.on=!C.on;persist();
+   if(C.on){
+    requestPerm().then(function(p){
+     if(p==="denied")toast("Notifications blocked in browser settings","shield");
+     else if(p==="granted")toast("Nudges on — quiet hours "+C.from+"–"+C.to,"bolt");
+     else toast("Nudges on (in-app banners)","bolt");
+     _pv=null;syncUI();
     });
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "hidden" && window.kognisCloud) {
-        window.kognisCloud.pushNow(S);
-      }
+    start();
+   }else{stop();toast("Nudges paused","moon")}
+   syncUI();
+  };
+  $("#nFrom").onchange=function(e){C.from=e.target.value||"23:00";persist();refreshPreview()};
+  $("#nTo").onchange=function(e){C.to=e.target.value||"08:00";persist();refreshPreview()};
+  $("#nEvery").onchange=function(e){C.every=parseInt(e.target.value,10)||60;persist();refreshPreview()};
+  $("#nSmart").onclick=function(){C.smart=!C.smart;persist();refreshPreview();syncUI()};
+  $$("#nCat button").forEach(function(b){
+   b.onclick=function(){
+    const c=b.dataset.c,i=C.cats.indexOf(c);
+    if(i>=0){if(C.cats.length<=1){toast("Keep at least one tone on","shield");return}C.cats.splice(i,1)}
+    else C.cats.push(c);
+    persist();refreshPreview();syncUI();
+   };
+  });
+  $("#nTest").onclick=function(){
+   if(!supported()){fire(null,true);toast("In-app banner only in this browser","bolt");return}
+   requestPerm().then(function(p){
+    if(p!=="granted"){fire(null,true);toast("Browser permission not granted — banner shown instead","shield");return}
+    fire(null,true);toast("Test nudge sent","check");
+   });
+  };
+ }
+ function boot(){bind();syncUI();start()}
+ return {boot:boot,syncUI:syncUI,fire:fire,start:start,stop:stop,inQuiet:inQuiet,nextWindow:nextWindow,cfg:function(){return C},set:function(k,v){C[k]=v;persist();syncUI()}};
+})();
+window.kognisNotif=NOTIF;
+
+/* v10: one auth button in Settings. Signed out -> Google sign-in; signed in -> sign out. */
+function renderAuth(){
+ var b=$("#authBtn");if(!b)return;
+ if(CLOUD.ready){b.textContent="Sign out";b.classList.add("gh")}
+ else{b.textContent="Sign in";b.classList.remove("gh")}
+}
+$("#authBtn").onclick=function(){
+ if(CLOUD.ready){
+  if(window.kognisSignOut)window.kognisSignOut();
+  toast("Signed out","shield");
+ }else{
+  if(window.kognisSignIn)window.kognisSignIn();
+  else toast("Sign-in module still loading…","shield");
+ }
+};
+
+[["h-plan","target"],["h-ready","target"],["h-quests","bolt"],["h-tl","cal"],["h-syl","list"],["h-fc","cards"],["h-fm","sigma2"],["h-td","check"],["h-tm","clock"],["h-ml","bulb"],["h-lv","gem"],["h-rk","medal"],["h-st","chart"],["h-cal","flame"],["h-bd","trophy"]].forEach(function(p){const e=$("#"+p[0]);if(e)e.insertAdjacentHTML("afterbegin",sv(p[1]))});
+
+/* ===== RENDER ===== */
+function render(){
+ if(!S||!S.stream){openSetup();return}
+ ensure();skin();hud();quote();timeline();progress();subjects();todoOpts();todos();mlOpts();mistakes();renderQuests();if(window.fcInit)window.fcInit();if(window.fmInit)window.fmInit();if(window.pyqInit)window.pyqInit();renderPlan();
+ $("#selFilter").value=S.filter||"all";
+ renderChip();syncExpandLabels();
+ setView(S.view||"home");
+ try{ctxRender(S.view||"home")}catch(e){}
+}
+function hud(){
+ const L=lvOf(S.xp),a=need(L),b=need(L+1),f=(S.xp-a)/(b-a);
+ $("#lvNum").textContent=L;$("#lvXp").textContent=S.xp.toLocaleString("en-IN")+" XP";
+ $("#lvRing").setAttribute("stroke-dashoffset",94.2*(1-f));
+ $("#stChip").innerHTML=sv("flame")+"<span>"+(S.streak||0)+"</span>";
+ try{renderChip()}catch(e){}
+ try{ctxRender()}catch(e){}
+ $("#stChip").style.opacity=S.streak?1:.5;
+}
+function quote(){const q=QUOTES[QI];$("#qtTxt").textContent=q[0];$("#qtBy").textContent="— "+q[1]}
+function timeline(){
+ const a=subs();$("#eCount").textContent=a.length;
+ $("#tl").innerHTML=a.map(function(s,i){
+  const d=dleft(s.date),c=d>45?"g":(d>=15?"a":"r"),t=d<0?"Written":(d===0?"Today":d+" days");
+  let h='<div class="tlc"><span class="ic">'+sv(s.ic)+'</span><div class="a">'+esc(s.name)+'</div><div class="b">Code '+esc(s.code)+'</div><div class="c">'+fFull(s.date)+'</div><span class="bg '+c+'">'+t+'</span></div>';
+  if(i<a.length-1){const g=Math.max(0,Math.round((dt(a[i+1].date)-dt(s.date))/864e5)-1);
+   h+='<div class="gap"><div class="ln"></div><b>'+g+'</b><span>gap days</span></div>'}
+  return h;
+ }).join("")||'<div class="empty">No subjects yet.</div>';
+}
+function progress(){
+ const t=total();
+ $("#mPct").textContent=t.p+"%";
+ $("#mRing").setAttribute("stroke-dashoffset",326.7*(1-t.p/100));
+ const mins=S.stats.mins||0;
+ $("#statStrip").innerHTML=[
+  ["grid",t.d+" / "+t.t,"units mastered"],
+  ["flame",(S.streak||0)+" day"+(S.streak===1?"":"s"),"current streak"],
+  ["clock",(mins>=60?(mins/60).toFixed(1)+" h":mins+" min"),"focused time"]
+ ].map(function(x){return '<div class="ms">'+sv(x[0])+'<div><b>'+x[1]+'</b><span>'+x[2]+'</span></div></div>'}).join("");
+ $("#sList").innerHTML=subs().map(function(s){const v=pct(s.code);
+  return '<div class="spr"><span class="nm">'+esc(s.name)+'</span><span class="mb"><i style="width:'+v+'%"></i></span><span class="pv">'+v+'%</span></div>'}).join("");
+}
+function renderQuests(){
+ if(S.quest.d!==today())S.quest={d:today(),stages:0,tasks:0,focus:0,cards:0,pyq:0,got:{},reviews:0};
+ if(!S.quest.got)S.quest.got={};
+ $("#quests").innerHTML=QUESTS.map(function(q){
+  const v=Math.min(S.quest[q.k]||0,q.g),done=v>=q.g;
+  return '<div class="q '+(done?"done":"")+'"><span class="qi2">'+sv(done?"check":q.ic)+'</span><div class="qt"><b>'+q.n+'</b><div class="qb"><i style="width:'+(v/q.g*100)+'%"></i></div></div><span class="qx">'+(done?"✓ ":"")+v+"/"+q.g+" · "+q.x+'XP</span></div>';
+ }).join("");
+}
+function state(a){const n=a.filter(Boolean).length;return n===0?"pending":(n===4?"mastered":"progress")}
+function subjects(){
+ const q=($("#srch").value||"").trim().toLowerCase(),f=S.filter||"all",list=subs();
+ if(!list.length){$("#subList").innerHTML='<div class="empty">No subjects yet.</div>';return}
+ $("#subList").innerHTML=list.map(function(s){
+  const c=s.code,open=!!S.co[c],v=pct(c),x=cnt(c),d=dleft(s.date);
+  let body="";
+  if(open){
+   const keys=Object.keys(S.chapters[c]||{}).filter(function(k){return (f==="all"||state(S.chapters[c][k])===f)&&(!q||k.toLowerCase().indexOf(q)>=0)});
+   body='<div class="sb">'+(keys.length?keys.map(function(k){
+    const a=S.chapters[c][k],n=a.filter(Boolean).length,op=!!S.open[c+"|"+k];
+    const pips=a.map(function(z){return '<span class="pip '+(z?"f":"")+'"></span>'}).join("");
+    const stg=STAGES.map(function(l,j){return '<label class="stg '+(a[j]?"d":"")+'"><input type="checkbox" data-c="'+c+'" data-k="'+esc(k)+'" data-j="'+j+'" '+(a[j]?"checked":"")+'><span>'+l+'</span><span class="xp">+10</span></label>'}).join("");
+    return '<div class="chp '+(n===4?"ok":"")+' '+(op?"open":"")+'"><div class="chh" data-tc="'+c+'" data-tk="'+esc(k)+'"><span class="cv2">▶</span><span class="tt">'+esc(k)+'</span><span class="pips">'+pips+'</span><span class="ct">'+n+'/4</span><button class="chdel" data-dc="'+c+'" data-dk="'+esc(k)+'">🗑</button></div>'+(op?'<div class="chb">'+stg+'</div>':'')+'</div>';
+   }).join(""):'<div class="empty">No chapters match this filter.</div>')+
+   '<div class="addrow"><input class="inp chAdd" data-c="'+c+'" placeholder="Add chapter, coaching sheet or sub-topic…"><button class="btn sm addB" data-c="'+c+'">+ Add</button></div></div>';
+  }
+  return '<div class="sub '+(open?"open":"")+'"><div class="sh" data-s="'+c+'"><span class="si">'+sv(s.ic)+'</span><div class="sm2"><b>'+esc(s.name)+'</b><span>Code '+esc(s.code)+' · '+fShort(s.date)+' · '+(d<0?"written":d+" days left")+' · '+x.d+'/'+x.t+' units</span><div class="mb"><i style="width:'+v+'%"></i></div></div><div class="sv"><b>'+v+'%</b><span>ready</span></div><span class="cv">▶</span></div>'+body+'</div>';
+ }).join("");
+
+ $$("#subList .sh").forEach(function(h){h.onclick=function(){const c=h.dataset.s;S.co[c]=!S.co[c];save();subjects();syncExpandLabels()}});
+ $$("#subList .chh").forEach(function(h){h.onclick=function(e){
+  if(e.target.closest(".chdel"))return;
+  const id=h.dataset.tc+"|"+h.dataset.tk;S.open[id]=!S.open[id];save();subjects();
+ }});
+ $$("#subList .chdel").forEach(function(b){b.onclick=function(e){
+  e.stopPropagation();const c=b.dataset.dc,k=b.dataset.dk;
+  dialog({title:"Delete chapter?",msg:"<b>"+esc(k)+"</b> and its four revision stages will be removed.",ok:"Delete",danger:true,
+   onOk:function(){delete S.chapters[c][k];save();subjects();progress();toast("Chapter deleted","check")}});
+ }});
+ $$("#subList .stg input").forEach(function(cb){cb.onchange=function(){
+  const c=cb.dataset.c,k=cb.dataset.k,j=+cb.dataset.j,on=cb.checked;
+  S.chapters[c][k][j]=on?1:0;
+  if(on){touchDay();S.stats.units++;addXp(10,cb.closest(".stg"));quest("stages",1);
+   if(S.chapters[c][k].every(Boolean)){addXp(25);confetti();toast("Chapter mastered · +25 XP","check")}
+   if(pct(c)===100){confetti();toast(info(c).name+" fully mastered!","crown")}
+  }else{S.stats.units=Math.max(0,S.stats.units-1);addXp(-10)}
+  save();subjects();progress();hud();
+ }});
+ $$("#subList .addB").forEach(function(b){b.onclick=function(){
+  const c=b.dataset.c,inp=document.querySelector('.chAdd[data-c="'+c+'"]'),v=inp.value.trim();
+  if(!v)return;
+  if(S.chapters[c][v])return toast("Already there","bulb");
+  S.chapters[c][v]=[0,0,0,0];save();subjects();progress();toast("Chapter added","check");
+ }});
+ $$("#subList .chAdd").forEach(function(i){i.addEventListener("keydown",function(e){if(e.key==="Enter")document.querySelector('.addB[data-c="'+i.dataset.c+'"]').click()})});
+}
+$("#srch").oninput=function(){
+ if($("#srch").value.trim()&&!anySubjectOpen())subs().forEach(function(s){S.co[s.code]=true});
+ subjects();syncExpandLabels();
+};
+$("#selFilter").onchange=function(e){S.filter=e.target.value;save();subjects()};
+$("#collapseAll").onclick=function(){
+ setAllSubjects(!anySubjectOpen());
+};
+
+/* ===== FORMULA BANK — LAYER 1 ===== */
+/* ===== TASKS ===== */
+function todoOpts(){
+ $("#tdSubj").innerHTML='<option value="">General</option>'+subs().map(function(s){return '<option value="'+s.code+'">'+esc(s.name)+'</option>'}).join("");
+ if(S.prefs&&S.prefs.defPri)$("#tdPri").value=S.prefs.defPri;
+}
+function todos(){
+ const l=S.todos||[];$("#tCount").textContent=l.filter(function(t){return !t.done}).length;
+ if(!l.length){$("#tdList").innerHTML='<div class="empty">No tasks yet. Add your first study action.</div>';return}
+ $("#tdList").innerHTML=l.map(function(t,i){
+  const s=t.subj?((info(t.subj)||{name:""}).name):"";
+  return '<div class="td '+(t.done?"done":"")+'"><input type="checkbox" data-i="'+i+'" '+(t.done?"checked":"")+'><span class="tx">'+esc(t.text)+'</span>'+(s?'<span class="pl s">'+esc(s)+'</span>':"")+'<span class="pl '+t.pri+'">'+t.pri+'</span><button class="mini" data-e="'+i+'">✎</button><button class="mini" data-r="'+i+'">✕</button></div>';
+ }).join("");
+ $$("#tdList input").forEach(function(c){c.onchange=function(){
+  const i=+c.dataset.i;S.todos[i].done=c.checked;
+  if(c.checked){touchDay();S.stats.tasks++;const x=S.todos[i].pri==="High"?15:(S.todos[i].pri==="Medium"?10:5);addXp(x,c.closest(".td"));quest("tasks",1)}
+  save();todos();hud();
+ }});
+ $$("#tdList [data-r]").forEach(function(b){b.onclick=function(){S.todos.splice(+b.dataset.r,1);save();todos()}});
+ $$("#tdList [data-e]").forEach(function(b){b.onclick=function(){
+  const i=+b.dataset.e;
+  dialog({title:"Edit task",msg:"Update the wording and save.",input:true,value:S.todos[i].text,ok:"Save",
+   onOk:function(v){if(v&&v.trim()){S.todos[i].text=v.trim();save();todos();toast("Task updated","check")}}});
+ }});
+}
+$("#tdAdd").onclick=function(){
+ const t=$("#tdText").value.trim();if(!t)return;
+ S.todos.unshift({text:t,subj:$("#tdSubj").value,pri:$("#tdPri").value,done:false});
+ $("#tdText").value="";save();todos();
+};
+$("#tdText").addEventListener("keydown",function(e){if(e.key==="Enter")$("#tdAdd").click()});
+$("#clrDone").onclick=function(){S.todos=S.todos.filter(function(t){return !t.done});save();todos();toast("Completed cleared","check")};
+$("#resetDay").onclick=function(){
+ dialog({title:"Reset today's list?",msg:"Every task in the daily list is removed. Syllabus progress, XP and badges are untouched.",ok:"Clear list",danger:true,
+  onOk:function(){S.todos=[];save();todos();toast("Daily list cleared","check")}});
+};
+
+/* ===== MISTAKE LOG ===== */
+function mlOpts(){$("#mlSubj").innerHTML='<option value="">General</option>'+subs().map(function(s){return '<option value="'+s.code+'">'+esc(s.name)+'</option>'}).join("")}
+function mistakes(){
+ const l=S.mistakes||[];
+ if(!l.length){$("#mlList").innerHTML='<div class="empty">No notes yet.</div>';return}
+ $("#mlList").innerHTML=l.map(function(m,i){return '<div class="ml"><div class="s">'+esc(m.subj?((info(m.subj)||{name:"General"}).name):"General")+'</div><div class="t">'+esc(m.text)+'</div><button data-i="'+i+'">✕</button></div>'}).join("");
+ $$("#mlList button").forEach(function(b){b.onclick=function(){S.mistakes.splice(+b.dataset.i,1);save();mistakes()}});
+}
+$("#mlAdd").onclick=function(){
+ const t=$("#mlText").value.trim();if(!t)return;
+ S.mistakes.unshift({subj:$("#mlSubj").value,text:t});
+ $("#mlText").value="";save();mistakes();addXp(5,$("#mlAdd"));toast("Note saved · +5 XP","bulb");
+};
+
+/* ===== COUNTDOWN ===== */
+function tick(){
+ if(!S||!S.stream)return;
+ const up=subs().filter(function(s){return dt(s.date)-Date.now()>0});
+ if(!up.length){$("#cdS").textContent="All papers written";$("#cdM").textContent="Go celebrate.";["D","H","Mi","Se"].forEach(function(u){$("#cd"+u).textContent="00"});return}
+ const n=up[0];
+ $("#cdS").textContent=n.name;
+ $("#cdM").textContent="Code "+n.code+" · "+fFull(n.date)+" · 10:30 AM IST";
+ let x=Math.max(0,dt(n.date)-Date.now());
+ const d=Math.floor(x/864e5);x%=864e5;
+ const h=Math.floor(x/36e5);x%=36e5;
+ const m=Math.floor(x/6e4),s=Math.floor((x%6e4)/1e3);
+ const p=function(v){return String(v).padStart(2,"0")};
+ $("#cdD").textContent=p(d);$("#cdH").textContent=p(h);$("#cdMi").textContent=p(m);$("#cdSe").textContent=p(s);
+}
+setInterval(tick,1000);
+
+/* ===== TIMER: one button ===== */
+const TM={pomo:{w:3000,b:600,wl:"Deep work",bl:"Recovery break",xp:40},mock:{w:10800,b:900,wl:"Board simulation",bl:"Paper reading time",xp:150},sprint:{w:1500,b:300,wl:"Sprint",bl:"Short break",xp:20}};
+let md="pomo",ph="w",left=TM.pomo.w,run=null;
+function applyRingSize(){$("#tRingWrap").classList.toggle("big",md==="mock")}
+function tr(){
+ const tot=ph==="w"?TM[md].w:TM[md].b;
+ $("#tD").textContent=(left>=3600?String(Math.floor(left/3600)).padStart(2,"0")+":":"")+String(Math.floor(left%3600/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");
+ $("#tP").textContent=ph==="w"?TM[md].wl:TM[md].bl;
+ $("#tRing").setAttribute("stroke-dashoffset",326.7*(1-left/tot));
+}
+function syncGo(){
+ const b=$("#tGo"),r=$("#tReset");
+ if(run){b.innerHTML="⏸ Pause";b.classList.add("on")}
+ else{b.innerHTML=(left===TM[md].w&&ph==="w")?"▶ Start focus block":"▶ Resume";b.classList.remove("on")}
+ r.classList.toggle("hidden",!run&&left===TM[md].w&&ph==="w");
+}
+$$(".mp").forEach(function(p){p.onclick=function(){
+ md=p.dataset.m;ph="w";left=TM[md].w;clearInterval(run);run=null;
+ $$(".mp").forEach(function(x){x.classList.toggle("on",x===p)});
+ applyRingSize();tr();syncGo();
+}});
+$("#tGo").onclick=function(){
+ if(run){clearInterval(run);run=null;syncGo();toast("Paused","clock");return}
+ run=setInterval(function(){
+  left--;
+  if(ph==="w"&&left%60===0&&left>0){S.stats.mins++;save()}
+  if(left<0){
+   if(ph==="w"){
+    touchDay();S.stats.blocks++;
+    if(md==="mock")S.stats.mocks++;
+    addXp(TM[md].xp,$("#tD"));quest("focus",1);confetti();
+    toast("Block complete · +"+TM[md].xp+" XP","trophy");
+    ph="b";left=TM[md].b;save();hud();progress();
+   }else{ph="w";left=TM[md].w;toast("Break over — back in","bolt")}
+  }
+  tr();
+ },1000);
+ syncGo();
+ toast("Timer running. Phone face down.","bolt");
+};
+$("#tReset").onclick=function(){clearInterval(run);run=null;ph="w";left=TM[md].w;tr();syncGo()};
+$("#fsBtn").onclick=function(){
+ const c=$("#tcard");c.classList.toggle("fs");
+ try{
+  if(c.classList.contains("fs")&&document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(function(){});
+  else if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){});
+ }catch(e){}
+};
+document.addEventListener("keydown",function(e){if(e.key==="Escape")$("#tcard").classList.remove("fs")});
+document.addEventListener("fullscreenchange",function(){if(!document.fullscreenElement)$("#tcard").classList.remove("fs")});
+
+/* ===== REWARDS + RANK LADDER ===== */
+function renderRewards(){
+ const L=lvOf(S.xp),a=need(L),b=need(L+1),f=(S.xp-a)/(b-a)*100;
+ $("#rLv").textContent=L;
+ $("#rRing").setAttribute("stroke-dashoffset",326.7*(1-f/100));
+ $("#rRank").textContent=rankOf(L).n;
+ $("#rSub").textContent=S.xp.toLocaleString("en-IN")+" XP earned · "+(b-S.xp)+" XP to the next level";
+ $("#rBar").style.width=f+"%";
+ $("#rNow").textContent=S.xp+" XP";
+ $("#rNext").textContent="Level "+(L+1)+" at "+b+" XP";
+ renderLadder(L);
+ const st=S.stats,t=total(),mins=st.mins||0;
+ $("#stats").innerHTML=[
+  [t.d,"units mastered"],[st.tasks||0,"tasks done"],[st.blocks||0,"focus blocks"],
+  [st.mocks||0,"full mocks"],[st.flips||0,"card flips"],[st.known||0,"cards known"],
+  [st.fadd||0,"formulas added"],[(mins>=60?(mins/60).toFixed(1)+"h":mins+"m"),"time focused"],
+  [S.streak||0,"day streak"],[t.p+"%","readiness"]
+ ].map(function(x){return '<div class="st"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join("");
+ let cal="";
+ for(let i=20;i>=0;i--){
+  const d=new Date(Date.now()-i*864e5),k=d.toISOString().slice(0,10);
+  cal+='<div class="cl '+((S.days||[]).indexOf(k)>=0?"on":"")+'" title="'+k+'">'+d.getDate()+'</div>';
+ }
+ $("#cal").innerHTML=cal;
+ $("#bdCount").textContent=(S.badges||[]).length+" / "+BADGES.length;
+ $("#badges").innerHTML=BADGES.map(function(b){const got=(S.badges||[]).indexOf(b.id)>=0;
+  return '<div class="bd '+(got?"got":"")+'"><div class="bi">'+sv(b.ic)+'</div><b>'+b.n+'</b><span>'+b.d+'</span></div>'}).join("");
+}
+function renderLadder(L){
+ $("#rkN").textContent=Math.min(L,RANKS.length)+" / "+RANKS.length+" unlocked";
+ $("#ladder").innerHTML=RANKS.map(function(r,i){
+  const lvl=i+1,xpNeeded=need(lvl),unlocked=L>=lvl,current=L===lvl;
+  let tag,sub,barHtml="";
+  if(current){
+   const a=need(lvl),b=need(lvl+1),f=Math.round((S.xp-a)/(b-a)*100);
+   tag="You are here";sub=(b-S.xp)+" XP to "+(RANKS[Math.min(lvl,RANKS.length-1)].n);
+   barHtml='<div class="mb"><i style="width:'+f+'%"></i></div>';
+  }else if(unlocked){tag="Unlocked";sub="Level "+lvl}
+  else{tag=Math.max(0,xpNeeded-S.xp)+" XP away";sub="Unlocks at level "+lvl}
+  return '<div class="rk '+(current?"cur":(unlocked?"":"lock"))+'"><span class="rki">'+sv(unlocked?r.ic:"lock")+'</span>'+
+   '<div class="rkm"><b>'+r.n+'</b><span>'+r.d+'</span>'+barHtml+'</div>'+
+   '<div class="rks"><span class="tag">'+tag+'</span><small>'+sub+'</small></div></div>';
+ }).join("");
+}
+
+/* ===== CLOUD SYNC (Firestore) =============================================
+   The single source of truth for progress is the signed-in Google account.
+   Local storage is only a cache so the app paints instantly on boot; the
+   cloud copy always wins once the session resolves. */
+const CLOUD={
+  ready:false, uid:"", dirty:false, timer:null, saving:false, last:"",
+  /* Field mask: only these top-level keys travel to the cloud. */
+  keys:["name","stream","subjects","custom","chapters","todos","mistakes",
+        "theme","p","filter","view","open","co","xp","badges","streak","last",
+        "days","stats","quest","fc","formulas","pyq","srs","srslog","planDone",
+        "prefs","profile"]
+};
+function cloudPayload(){
+  const o={};
+  CLOUD.keys.forEach(function(k){ if(S[k]!==undefined) o[k]=S[k]; });
+  o._updated=Date.now();
+  o._v=7;
+  return o;
+}
+function cloudStatus(txt,cls){
+  const el=document.getElementById("cloudState");
+  if(el)el.textContent=txt;
+  try{if(typeof renderAuth==="function")renderAuth()}catch(e){}
+  const row=document.getElementById("cloudRow");
+  if(row){row.classList.remove("ok","warn","bad");if(cls)row.classList.add(cls)}
+}
+/* Debounced push so rapid ticks (checkbox spam, card flips) cost one write. */
+function cloudSave(now){
+  if(!CLOUD.ready||!CLOUD.uid)return;
+  CLOUD.dirty=true;
+  clearTimeout(CLOUD.timer);
+  CLOUD.timer=setTimeout(function(){cloudFlush()},now?0:1200);
+}
+function cloudFlush(){
+  if(!CLOUD.ready||!CLOUD.uid||!CLOUD.dirty)return;
+  if(CLOUD.saving)return;
+  if(!window.kognisCloudSave){return}
+  CLOUD.saving=true;CLOUD.dirty=false;
+  cloudStatus("Saving…","warn");
+  Promise.resolve(window.kognisCloudSave(cloudPayload())).then(function(){
+    CLOUD.saving=false;CLOUD.last=new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});
+    cloudStatus("Synced "+CLOUD.last,"ok");
+    if(CLOUD.dirty)cloudSave(true);
+  }).catch(function(){
+    CLOUD.saving=false;CLOUD.dirty=true;
+    cloudStatus("Offline — will retry","bad");
+    setTimeout(function(){cloudSave(true)},4000);
+  });
+}
+/* Merge a cloud document into local state. Cloud wins for progress maps; the
+   local device keeps its own identity fields only if the cloud lacks them. */
+function cloudApply(remote){
+  if(!remote)return false;
+  const base=blank();
+  const merged=Object.assign(base,S,remote);
+  merged.stats=Object.assign(base.stats,remote.stats||S.stats);
+  merged.prefs=Object.assign(base.prefs,remote.prefs||S.prefs);
+  merged.profile=Object.assign(base.profile,remote.profile||S.profile||{});
+  merged.fc=Object.assign({known:{},custom:{}},remote.fc||S.fc);
+  merged.pyq=Object.assign({solved:{},saved:{},marked:{}},remote.pyq||S.pyq);
+  merged.srs=Object.assign({},remote.srs||S.srs);
+  merged.quest=Object.assign(base.quest,remote.quest||S.quest||{});
+  if(!merged.quest.got)merged.quest.got={};
+  S=merged;window.S=S;
+  ensure();save();
+  FC.sub="";FC.ch="__all";FM.sub="";FM.ch="__all";
+  if(window.pyqReset)window.pyqReset();
+  return true;
+}
+/* Public hook called by the auth module once the session + document resolve. */
+window.kognisCloud=function(user){
+  if(!user||!user.uid){
+    CLOUD.ready=false;CLOUD.uid="";
+    cloudStatus("Sign in to sync","warn");
+    return;
+  }
+  CLOUD.uid=user.uid;
+  cloudStatus("Loading…","warn");
+  const done=function(remote){
+    CLOUD.ready=true;
+    if(remote&&cloudApply(remote)){
+      render();toast("Progress restored from your account","shield");
+    }else{
+      render();
+      cloudSave(true);
+      toast("Signed in — syncing progress","shield");
+    }
+    cloudStatus("Synced","ok");
+  };
+  if(window.kognisCloudLoad){
+    Promise.resolve(window.kognisCloudLoad(user.uid)).then(done).catch(function(){
+      CLOUD.ready=true;cloudStatus("Cloud unavailable","bad");
     });
-  </script>
+  }else done(null);
+};
+/* Every save() also queues a cloud write. */
+const _saveBase=save;
+save=function(){
+  _saveBase();
+  try{cloudSave()}catch(e){}
+};
+window.save=save;
+window.addEventListener("online",function(){cloudSave(true)});
+window.addEventListener("beforeunload",function(){try{cloudFlush()}catch(e){}});
+$("#wipeBtn").onclick=function(){
+ dialog({
+  title:"Erase everything?",
+  msg:"This deletes your name, stream, every chapter tick, all tasks, notes, flashcard progress, custom formulas, XP, streak and badges. It cannot be undone.<br><br>Export a backup first if you might want it back.",
+  ok:"Erase everything",danger:true,
+  onOk:function(){
+   STORE.del(KEY);
+   S=blank();window.S=S;
+   FC={sub:"",ch:"__all",deck:[],idx:0,flipped:false};
+   FM={sub:"",ch:"__all"};
+   clearInterval(run);run=null;md="pomo";ph="w";left=TM.pomo.w;
+   $$(".mp").forEach(function(x){x.classList.toggle("on",x.dataset.m==="pomo")});
+   applyRingSize();tr();syncGo();
+   closeSettings();
+   document.body.setAttribute("data-theme","light");
+   document.body.setAttribute("data-p","indigo");
+   $("#toast").classList.remove("on");
+   openSetup();
+   toast("Everything reset","shield");
+  }
+ });
+};
 
-  <script src="formulas.js"></script>
-  <script src="flashcards.js"></script>
-  <script src="pyq.js"></script>
-  <script>
-    fmInit();
-    fcInit();
-    pyqInit();
-    renderXp();
-  </script>
+/* ===== BOOT ===== */
+if(S&&S.stream){
+ S.stats=Object.assign(blank().stats,S.stats);
+ S.prefs=Object.assign(blank().prefs,S.prefs);
+ S.profile=Object.assign(blank().profile,S.profile||{});
+ if(!S.profile.joined)S.profile.joined=today();
+ if(!avOk(S.profile.avatar))S.profile.avatar="av-geo-1";
+ S.fc=Object.assign({known:{},custom:{}},S.fc);
+ if(!S.quest||!S.quest.got)S.quest=Object.assign(blank().quest,S.quest||{});
+ S.pyq=Object.assign({solved:{},saved:{},marked:{}},S.pyq);
+ if(S.last&&S.last!==today()){
+  const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
+  if(S.last!==y)S.streak=0;
+ }
+ if(S.prefs.defTimer){md=S.prefs.defTimer;left=TM[md].w;$$(".mp").forEach(function(x){x.classList.toggle("on",x.dataset.m===md)})}
+ applyRingSize();
+ render();
+ if(window.fcRestore){try{fcRestore()}catch(e){}}
+}else openSetup();
+tr();syncGo();tick();
+/* expose helpers for the PYQ module (and any future module) */
+window.S=S;window.$$=$$;window.$=$;window.esc=esc;window.today=today;
+window.save=save;window.addXp=addXp;window.touchDay=touchDay;window.quest=quest;
+window.checkBadges=checkBadges;window.hud=hud;window.toast=toast;window.info=info;
+window.subs=subs;window.chaptersOf=chaptersOf;window.confetti=confetti;
+window.ctxRender=ctxRender;window.ctxRefresh=ctxRefresh;window.ctxScrollTl=ctxScrollTl;
+window.ctxScrollBadges=ctxScrollBadges;window.ctxAction=function(v){return actFor(v||(S&&S.view)||"home")};
+window.renderChip=renderChip;window.avHTML=avHTML;window.AVATARS=AVATARS;
+window.setAllSubjects=setAllSubjects;window.anySubjectOpen=anySubjectOpen;
+/* expose internals for the PYQ module */
+window.addXp=addXp; window.save=save; window.touchDay=touchDay;
+window.quest=quest; window.checkBadges=checkBadges; window.toast=toast;
+window.subs=subs; window.chaptersOf=chaptersOf; window.info=info;
+window.fcRestore=function(){try{if(window.fcInit)window.fcInit()}catch(e){}};
+/* ===== GLOBAL KEYBOARD SHORTCUTS ===== */
+(function(){
+ const VIEWKEYS=["home","syl","fc","fm","pyq","todo","focus","rw"];
+ function typing(){
+  const a=document.activeElement;if(!a)return false;
+  return /input|textarea|select/i.test(a.tagName)||a.isContentEditable;
+ }
+ function modalOpen(){
+  return !document.getElementById("dlgOv").classList.contains("hidden")||
+         !document.getElementById("setOv").classList.contains("hidden")||
+         !document.getElementById("ov").classList.contains("hidden");
+ }
+ document.addEventListener("keydown",function(e){
+  if(typing()||modalOpen())return;
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key>="1"&&e.key<="8"){setView(VIEWKEYS[+e.key-1]);return}
+  if(e.key==="?"){e.preventDefault();shortcutSheet();return}
+  if(e.key.toLowerCase()==="t"){setView("todo");const i=document.getElementById("tdText");if(i)setTimeout(function(){i.focus()},120);return}
+ });
+ function shortcutSheet(){
+  const rows=[
+   ["1 – 8","Jump to a view (Overview → Rewards)"],
+   ["T","Go to Tasks and start typing"],
+   ["?","This shortcut sheet"],
+   ["← / →","Previous / next card or question"],
+   ["Space","Flip the flashcard"],
+   ["K","Mark flashcard known"],
+   ["F","Star the flashcard"],
+   ["1 – 4","Answer a PYQ option"],
+   ["S / M","Mark PYQ solved / for later"]
+  ];
+  dialog({title:"Keyboard shortcuts",
+   msg:'<div style="display:grid;gap:8px">'+rows.map(function(r){
+    return '<div style="display:flex;gap:12px;align-items:center"><kbd style="font-family:var(--fm);font-size:11.5px;font-weight:700;background:var(--soft);border:1px solid var(--border);border-radius:7px;padding:4px 9px;white-space:nowrap">'+r[0]+'</kbd><span style="font-size:13px">'+r[1]+'</span></div>';
+   }).join("")+'</div>',
+   ok:"Got it",hideCancel:true});
+ }
+})();
 
-  <script type="module">
-    import { initCloudAuth, signInWithGoogle, signOutGoogle, scheduleCloudSync, pushStateNow } from "./cloud-sync.js";
+window.renderPlan=renderPlan;
+window.srsGrade=srsGrade;window.srsDue=srsDue;
+window.addEventListener("beforeunload",save);
 
-    const gate = document.getElementById("authGate");
-    const statusEl = document.getElementById("authStatus");
-    const chip = document.getElementById("userChip");
-    const nameEl = document.getElementById("userName");
+try{if(document.readyState!=="loading")NOTIF.boot();else document.addEventListener("DOMContentLoaded",function(){NOTIF.boot()})}catch(e){}
+</script>
+<!-- ===== v7: FIREBASE AUTH (Google) =========================================
+     Loaded as ES modules from the Firebase CDN. The module writes the signed-in
+     profile into app state via window.kognisCloud(); the old top-corner avatar
+     slot no longer exists. It never touches the bottom navigation surface. If the CDN is unreachable the app still boots
+     (the local avatar simply stays in place). -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged,
+         signOut, setPersistence, browserLocalPersistence }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    window.kognisCloud = { scheduleSync: scheduleCloudSync, pushNow: pushStateNow };
+const firebaseConfig = {
+  apiKey: "AIzaSyBQXcb-NqSCtG84_kKZ6E6yaBTvP6snM4Y",
+  authDomain: "kognis-e485f.firebaseapp.com",
+  projectId: "kognis-e485f",
+  storageBucket: "kognis-e485f.firebasestorage.app",
+  messagingSenderId: "588137750104",
+  appId: "1:588137750104:web:4e33f8f0e9eb5d9ed5342d"
+};
 
-    document.getElementById("googleSignInBtn")?.addEventListener("click", async () => {
-      statusEl.textContent = "";
-      try {
-        await signInWithGoogle();
-      } catch (err) {
-        statusEl.textContent = err?.message || "Google sign-in failed.";
-      }
-    });
+const app  = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db   = getFirestore(app);
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({ prompt: "select_account" });
 
-    document.getElementById("offlineContinueBtn")?.addEventListener("click", () => {
-      gate?.classList.add("hidden");
-    });
+/* Google is the ONLY enabled method. No anonymous, no email/password. */
+auth.useDeviceLanguage();
+setPersistence(auth, browserLocalPersistence).catch(function(){});
 
-    document.getElementById("signOutBtn")?.addEventListener("click", async () => {
-      await signOutGoogle();
-      gate?.classList.remove("hidden");
-    });
+/* ---- Firestore document per user ---- */
+const userRef = uid => doc(db, "users", uid);
 
-    initCloudAuth({
-      onUserChange(user) {
-        if (user) {
-          nameEl.textContent = user.displayName || user.email || "Signed in";
-          chip.style.display = "inline-flex";
-        } else {
-          chip.style.display = "none";
-        }
-      },
-      getState() {
-        return window.S;
-      },
-      applyRemoteState(remoteState) {
-        window.S = remoteState;
-        if (typeof save === "function") save();
-        if (typeof renderAll === "function") renderAll();
-      },
-      onReady(user) {
-        if (user) gate?.classList.add("hidden");
-      }
-    });
-  </script>
+window.kognisCloudLoad = function(uid){
+  return getDoc(userRef(uid)).then(function(snap){
+    return snap.exists() ? (snap.data().state || null) : null;
+  });
+};
+window.kognisCloudSave = function(payload){
+  const uid = auth.currentUser && auth.currentUser.uid;
+  if(!uid) return Promise.reject(new Error("not-signed-in"));
+  return setDoc(userRef(uid), { state: payload, updated: serverTimestamp() }, { merge: true });
+};
+
+/* ---- Auth state -> corner slot + cloud sync ---- */
+function push(user){
+  try{
+    if(user){
+      /* v10: the corner avatar slot was removed, so no legacy auth hook is called here. */
+      if(window.kognisCloud) window.kognisCloud({ uid: user.uid });
+    }else{
+      if(window.kognisCloud) window.kognisCloud(null);
+    }
+  }catch(e){}
+}
+
+window.kognisSignIn = function(){
+  return signInWithPopup(auth, provider).catch(function(err){
+    try{
+      if(window.toast) window.toast(
+        err && err.code === "auth/popup-blocked"
+          ? "Popup blocked — allow popups to sign in"
+          : (err && err.code === "auth/unauthorized-domain"
+             ? "Add this domain in Firebase → Auth → Settings"
+             : "Sign-in cancelled"), "shield");
+    }catch(e){}
+  });
+};
+window.kognisSignOut = function(){
+  return signOut(auth).catch(function(){});
+};
+
+/* Hydrate only after the classic scripts have defined their hooks. */
+function boot(){
+  if(typeof window.kognisCloud !== "function"){
+    return setTimeout(boot, 60);
+  }
+  onAuthStateChanged(auth, push);
+}
+boot();
+</script>
+<script src="formulas.js"></script>
+<script src="flashcards.js"></script>
+<script src="pyq.js"></script>
 </body>
 </html>
